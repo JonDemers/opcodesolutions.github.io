@@ -172,7 +172,7 @@ Thanks
   
   <div class="form-group">
     <div class="col-sm-offset-2 col-sm-10">
-      <input type="submit" class="btn btn-success" role="button" value="Send">
+      <input id="send" type="submit" class="btn btn-success" role="button" value="Send">
     </div>
   </div>
 
@@ -181,7 +181,6 @@ Thanks
   <input type='hidden' name='page-load-to-submit-time' id='page-load-to-submit-time' value='No Javascript'>
   <input type='hidden' name='recipient' id='recipient' value='opcode'>
   <input type='hidden' name='lang' id='lang' value='en'>
-  <input type='hidden' name='source' id='source' value='/en/contact/'>
 
 </form>
 <script>
@@ -206,7 +205,6 @@ Thanks
     return timestampPart + ' (' + timeZonePart + ')';
   }
   var pageLoadTimestamp = new Date();
-  document.getElementById('source').value = window.location.href + ' ';
   document.getElementById('page-load-timestamp').value = getTimestampString(pageLoadTimestamp);
   document.getElementById('contact-form').onsubmit = function () {
     var subjectElement = document.getElementById('subject');
