@@ -4,15 +4,17 @@
   
 
   <meta charset="utf-8" />
+  <script src="https://api.opcodesolutions.com/opcode.js" defer></script>
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-
   <meta name="description" content="Contactez-nous pour obtenir un estimé gratuit pour votre projet: 514.360.1620" />
   <meta name="author" content="Solutions OpCode" />
   <title>Contact | Solutions OpCode</title>
   <link rel="canonical" href="https://opcodesolutions.com/fr/contact/" />
+  <link rel="alternate" hreflang="fr" href="https://opcodesolutions.com/fr/contact/" />
+  <link rel="alternate" hreflang="en" href="https://opcodesolutions.com/en/contact/" />
   <meta property="og:title" content="Contact" />
-  <meta property="og:locale" content="fr" />
+  <meta property="og:locale" content="fr_CA" />
   <meta property="og:description" content="Contactez-nous pour obtenir un estimé gratuit pour votre projet: 514.360.1620" />
   <meta property="og:site_name" content="Solutions OpCode" />
   <meta property="og:type" content="website" />
@@ -72,7 +74,7 @@
         
       </ul>
       <ul class="nav navbar-nav navbar-right">
-        <li><a href="/en/">English</a></li>
+        <li><a href="/en/contact/" hreflang="en" lang="en">English</a></li>
         <li>
           <div class="navbar-form"><a class="btn btn-primary" href="https://clients.opcodesolutions.com/" role="button"
               target="_blank"><b>Espace Client</b></a></div>
@@ -123,9 +125,7 @@
       </address>
     </div>
     <div class="col-md-9" style="border-left: 1px solid #eee;">
-<form class="form-horizontal" role="form" id="contact-form" method="POST"
-  action="https://web-tools.opcodesolutions.com/mailer" target="_blank">
-
+<form class="form-horizontal" role="form" id="contact-form">
   <div class="form-group">
     <label for="company" class="col-sm-2 control-label">Compagnie</label>
     <div class="col-sm-10">
@@ -218,7 +218,13 @@ Merci
     var pageLoadToSubmitMillis = pageSubmitTimestamp.getTime() - pageLoadTimestamp.getTime();
     document.getElementById('page-submit-timestamp').value = getTimestampString(pageSubmitTimestamp);
     document.getElementById('page-load-to-submit-time').value = (pageLoadToSubmitMillis / 1000.0) + " seconds";
-    return true;
+    Promise.resolve().then(() => opcode.submit(Object.fromEntries(new FormData(this))))
+      .then(response => response.success, error => { console.error(error); return false; })
+      .then(ok => {
+        window.opcode?.activity('form-send', { target: ok ? 'success' : 'failure' });
+        location.href = ok ? '/fr/contact/merci/' : '/fr/contact/oups/';
+      });
+    return false;
   }
 </script>
     </div>
@@ -248,16 +254,6 @@ Merci
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/js/bootstrap.min.js"
   integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd" crossorigin="anonymous"></script>
 
-<script>
-  const id = Math.random().toString(16).slice(2);
-  const webTools = (t) => {
-    const d = t + 3;
-    setTimeout(() => webTools(t + d), d * 1000);
-    const p = encodeURIComponent(window.location.href);
-    fetch("https://web-tools.opcodesolutions.com/mailer?t=" + t + "&id=" + id + "&now=" + Date.now() + "&p=" + p, { mode: 'no-cors' });
-  };
-  webTools(0);
-</script>
 
 </body>
 </html>

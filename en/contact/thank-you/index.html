@@ -4,15 +4,16 @@
   
 
   <meta charset="utf-8" />
+  <script src="https://api.opcodesolutions.com/opcode.js" defer></script>
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-
   <meta name="description" content="Thanks for contacting us. Our goal is to get back to you within 2 buniness days." />
   <meta name="author" content="OpCode Solutions" />
   <title>Contact Us - Thank You | OpCode Solutions</title>
   <link rel="canonical" href="https://opcodesolutions.com/en/contact/thank-you/" />
+  <meta name="robots" content="noindex" />
   <meta property="og:title" content="Contact Us - Thank You" />
-  <meta property="og:locale" content="en" />
+  <meta property="og:locale" content="en_CA" />
   <meta property="og:description" content="Thanks for contacting us. Our goal is to get back to you within 2 buniness days." />
   <meta property="og:site_name" content="OpCode Solutions" />
   <meta property="og:type" content="website" />
@@ -72,7 +73,7 @@
         
       </ul>
       <ul class="nav navbar-nav navbar-right">
-        <li><a href="/fr/">Français</a></li>
+        <li><a href="/fr/" hreflang="fr" lang="fr">Français</a></li>
         <li>
           <div class="navbar-form"><a class="btn btn-primary" href="https://clients.opcodesolutions.com/" role="button"
               target="_blank"><b>Client Login</b></a></div>
@@ -109,16 +110,6 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/js/bootstrap.min.js"
   integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd" crossorigin="anonymous"></script>
 
-<script>
-  const id = Math.random().toString(16).slice(2);
-  const webTools = (t) => {
-    const d = t + 3;
-    setTimeout(() => webTools(t + d), d * 1000);
-    const p = encodeURIComponent(window.location.href);
-    fetch("https://web-tools.opcodesolutions.com/mailer?t=" + t + "&id=" + id + "&now=" + Date.now() + "&p=" + p, { mode: 'no-cors' });
-  };
-  webTools(0);
-</script>
 
 </body>
 </html>
