@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <script src="https://api.opcodesolutions.com/opcode.js" defer></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="What a quantum computer can break, when, and how to prepare: RSA, elliptic curves, post-quantum cryptography, and what to replace in servers, certificates, SSH and VPNs." />
+  <meta name="author" content="OpCode Solutions" />
+  <title>10 things every IT professional should know about quantum computing | OpCode Solutions</title>
+  <link rel="canonical" href="https://opcodesolutions.com/tech/10-things-every-it-professional-should-know-about-quantum-computing/" />
+  <meta property="og:title" content="10 things every IT professional should know about quantum computing" />
+  <meta property="og:locale" content="en_CA" />
+  <meta property="og:description" content="What a quantum computer can break, when, and how to prepare: RSA, elliptic curves, post-quantum cryptography, and what to replace in servers, certificates, SSH and VPNs." />
+  <meta property="og:site_name" content="OpCode Solutions" />
+  <meta property="og:type" content="website" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+    integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..700&display=swap">
+  <link rel="stylesheet" href="/style.css" />
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
+  <meta name="msapplication-TileColor" content="#2b5797">
+  <meta name="theme-color" content="#ffffff">
+  <link type="application/atom+xml" rel="alternate" href="https://opcodesolutions.com/feed.xml" title="OpCode Solutions" />
+  <script>
+    function writeMailtoLink(encoded) {
+      var mailto = atob(atob(atob(encoded)));
+      document.write('<a href="mailto:' + mailto + '" target="_blank">' + mailto + '</a>');
+    }
+  </script>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-md navbar-dark bg-dark fixed-top">
+  <div class="container">
+    <a title="OpCode Solutions" class="navbar-brand" href="/en/">
+      <img alt="OpCode" width="20" height="20" src="/logo.svg" /> OpCode
+    </a>
+    <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
+      aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="navbar-collapse collapse">
+      <ul class="navbar-nav me-auto"><li class="nav-item dropdown">
+          <a href="#" class="nav-link dropdown-toggle " data-bs-toggle="dropdown" role="button"
+            aria-expanded="false">Development</a>
+          <ul class="dropdown-menu"><li><a class="dropdown-item" href="/en/solutions/">Solutions</a></li>
+            <li><a class="dropdown-item" href="/en/demo/">Demo</a></li>
+            <li><a class="dropdown-item" href="/en/pricing/">Pricing</a></li>
+            <li><a class="dropdown-item" href="/en/hosting/">Hosting</a></li>
+            
+          </ul>
+        </li><li class="nav-item dropdown">
+          <a href="#" class="nav-link dropdown-toggle " data-bs-toggle="dropdown" role="button"
+            aria-expanded="false">SaaS</a>
+          <ul class="dropdown-menu"><li><a class="dropdown-item" href="/en/saas/file-transfer/secure-file-sharing-solution/">Secure File Sharing Solution</a></li>
+            
+          </ul>
+        </li><li class="nav-item"><a class="nav-link" href="/tech/">Tech Blog</a></li>
+        <li class="nav-item"><a class="nav-link" href="/en/contact/">Contact</a></li>
+        
+      </ul>
+      <ul class="navbar-nav align-items-md-center">
+        <li class="nav-item"><a class="nav-link" href="/fr/" hreflang="fr" lang="fr">Français</a></li>
+        <li class="nav-item ms-md-3"><a class="btn btn-primary" href="https://clients.opcodesolutions.com/" role="button"
+            target="_blank"><b>Client Login</b></a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<div class="container">
+<article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">10 things every IT professional should know about quantum computing</h1>
+    <p class="post-meta"><time class="dt-published" datetime="2026-12-17T00:00:00-05:00" itemprop="datePublished">
+        Dec 17, 2026
+      </time></p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <video id="video-quantum" src="/assets/images/2026-12-17-10-things-every-it-professional-should-know-about-quantum-computing/video.mp4" poster="/assets/images/2026-12-17-10-things-every-it-professional-should-know-about-quantum-computing/chapter-05.jpg" controls="" playsinline="" preload="none"></video>
+
+<p>There’s a lot of talk about quantum computers breaking encryption. But what would that mean for servers, certificates and VPNs? The short answer: it’s a real change, but a slow one, and the fix already exists. There is time to prepare.</p>
+
+<p>This guide follows the video above, for IT teams who know encryption but not quantum computing: what a quantum computer is, what it can break, when, and the concrete steps, each backed by a source. It reflects the guidance as of late 2026. It keeps evolving, so it’s worth checking the latest guidance from NIST, national cyber agencies and vendors before making changes.</p>
+
+<h2 id="contents">Contents</h2>
+
+<ol>
+  <li><a href="#what-it-is">What a quantum computer is</a></li>
+  <li><a href="#how-it-breaks-a-key">How it breaks a key</a></li>
+  <li><a href="#whats-at-risk">What’s at risk</a></li>
+  <li><a href="#where-we-are">Where we are</a></li>
+  <li><a href="#why-act-now">Why act now</a></li>
+  <li><a href="#progress">Progress</a></li>
+  <li><a href="#when">When?</a></li>
+  <li><a href="#the-fix">The fix: post-quantum cryptography</a></li>
+  <li><a href="#what-to-replace">What to replace, as of late 2026</a></li>
+  <li><a href="#how-to-prepare">How to prepare: five steps</a></li>
+</ol>
+
+<p><a href="#in-short">In short</a> · <a href="#sources">The sources</a></p>
+
+<h2 id="what-it-is">1. What a quantum computer is</h2>
+
+<p><img src="/assets/images/2026-12-17-10-things-every-it-professional-should-know-about-quantum-computing/chapter-01.jpg" alt="Servers stay; a quantum processor is a coprocessor, like a graphics card, for a few specific problems" /></p>
+
+<p>First, a common myth: a quantum computer does not try every possible answer at once. If it did, it would break everything.</p>
+
+<ul>
+  <li><strong>A new kind of processor.</strong> A normal processor adds, multiplies and compares numbers, billions of times per second. A quantum processor works with waves instead of plain zeros and ones: its operations make waves add up or cancel out, like noise-cancelling headphones.</li>
+  <li><strong>Good at one rare kind of task:</strong> spotting a hidden repeating pattern in a huge pile of numbers.<sup><a href="#source-7">7</a></sup> For almost everything else, it’s no faster than an ordinary laptop.</li>
+  <li><strong>A coprocessor, not a replacement.</strong> It won’t replace servers: it’s a special coprocessor, like a graphics card, for a few specific problems.</li>
+</ul>
+
+<h2 id="how-it-breaks-a-key">2. How it breaks a key</h2>
+
+<p><img src="/assets/images/2026-12-17-10-things-every-it-professional-should-know-about-quantum-computing/chapter-02.jpg" alt="Shor's algorithm, 1994: interference makes one peak stand out at the repeat length" /></p>
+
+<p>Take RSA. Multiplying two large prime numbers is easy. Going back, finding those two primes from the result, is extremely hard.</p>
+
+<ul>
+  <li><strong>A 2048-bit RSA key hides a 617-digit number.</strong> The largest RSA number ever cracked, its two primes found, has 250 digits: in 2020, spread over many computers, it took the equivalent of 2,700 years for a single processor.<sup><a href="#source-10">10</a></sup></li>
+  <li><strong>Each added digit makes it much harder</strong>, not just a little. For 617 digits, the same computers would need billions of times longer: over ten trillion years for a single processor.<sup><a href="#source-10">10</a></sup></li>
+  <li><strong>The trick:</strong> finding the two primes can be turned into another problem, finding how often a certain sequence of numbers repeats itself. Once that is known, ordinary math gives the two primes. For a real key, that sequence is far too long for any ordinary computer to go through. A quantum computer turns it into waves that interfere, and the repeat length stands out: that’s Shor’s algorithm, from 1994.<sup><a href="#source-7">7</a></sup></li>
+  <li><strong>Elliptic curves too.</strong> Elliptic curves (ECDSA, Ed25519), used in many certificates and SSH keys, hide the same kind of repeating pattern, so Shor’s algorithm breaks them too.<sup><a href="#source-7">7</a></sup></li>
+</ul>
+
+<h2 id="whats-at-risk">3. What’s at risk</h2>
+
+<p><img src="/assets/images/2026-12-17-10-things-every-it-professional-should-know-about-quantum-computing/chapter-03.jpg" alt="At risk: public-key algorithms (RSA, elliptic curves, Diffie-Hellman), not symmetric encryption and hashes (AES, SHA-256)" /></p>
+
+<p>Only some cryptography is at risk: the kind built on this math.</p>
+
+<ul>
+  <li><strong>Public-key algorithms are broken:</strong> RSA, elliptic curves and Diffie-Hellman, used to exchange keys and sign things. They’re at work in HTTPS connections, VPNs, SSH sessions and code signatures, and also in messaging apps<sup><a href="#source-12">12</a></sup>, and cryptocurrencies like Bitcoin.<sup><a href="#source-11">11</a></sup></li>
+  <li><strong>Symmetric encryption and hashes are not.</strong> AES and SHA-256 have no such repeating pattern: a quantum computer only guesses a little faster. AES-256 stays safe.<sup><a href="#source-6">6</a></sup></li>
+  <li><strong>The weak spot</strong> is not encrypted disks and backups, but how systems exchange keys, and prove who they are.</li>
+</ul>
+
+<h2 id="where-we-are">4. Where we are</h2>
+
+<p><img src="/assets/images/2026-12-17-10-things-every-it-professional-should-know-about-quantum-computing/chapter-04.jpg" alt="Qubits on a scale from 1 to 1,000,000: about 1,000 today, under 1 million to break RSA-2048" /></p>
+
+<ul>
+  <li><strong>About a hundred high-quality qubits.</strong> Today’s best quantum computers have about a hundred high-quality qubits, the quantum version of bits. The biggest have around a thousand noisier ones.<sup><a href="#source-13">13</a>, <a href="#source-15">15</a></sup></li>
+  <li><strong>Qubits make mistakes:</strong> about one error every thousand operations.<sup><a href="#source-13">13</a>, <a href="#source-15">15</a></sup> Breaking a key takes billions of operations in a row without failing.</li>
+  <li><strong>Error correction:</strong> hundreds of physical qubits working together as one reliable qubit, called a logical qubit. It works, but it multiplies the hardware.<sup><a href="#source-13">13</a></sup></li>
+  <li><strong>Breaking RSA-2048</strong> would take just under a million qubits, running for about a week<sup><a href="#source-8">8</a></sup>: a thousand times the biggest machines today, all of them high quality.</li>
+  <li><strong>In perspective:</strong> quantum computers factored the number 15 back in 2001. Today, none has yet properly factored 21. Bigger claims in the news rely on shortcuts.<sup><a href="#source-9">9</a></sup></li>
+</ul>
+
+<h2 id="why-act-now">5. Why act now</h2>
+
+<p><img src="/assets/images/2026-12-17-10-things-every-it-professional-should-know-about-quantum-computing/chapter-05.jpg" alt="Mosca's rule: years data stays secret plus years to migrate, past the day quantum computers arrive: time to start" /></p>
+
+<ul>
+  <li><strong>Harvest now, decrypt later.</strong> An attacker records encrypted traffic today, and stores it. When a large quantum computer exists, they decrypt it. So secrets that must last ten years or more, like health records, contracts or trade secrets, need protection now.<sup><a href="#source-4">4</a></sup></li>
+  <li><strong>Signatures are different:</strong> forging one needs a working quantum computer at the time of the attack. So key exchange is the urgent part. Signatures can follow.</li>
+  <li><strong>Mosca’s rule of thumb:</strong> add how long data must stay secret, to how long a migration will take. If the total goes past the day quantum computers arrive, it’s time to start.<sup><a href="#source-7">7</a></sup></li>
+</ul>
+
+<h2 id="progress">6. Progress</h2>
+
+<p><img src="/assets/images/2026-12-17-10-things-every-it-professional-should-know-about-quantum-computing/chapter-06.jpg" alt="Qubits needed to break a key: 20 million in 2019, under 1 million in 2025, under 500,000 for elliptic curves in 2026" /></p>
+
+<ul>
+  <li><strong>Who builds quantum computers:</strong> Google and IBM (superconducting qubits), Quantinuum and IonQ (trapped ions), Microsoft (topological qubits), QuEra (neutral atoms), PsiQuantum and Canada’s Xanadu (light), each betting on a different kind of qubit.</li>
+  <li><strong>Error correction works.</strong> In 2024, Google’s Willow chip showed that adding qubits to error correction finally reduces errors, instead of adding more.<sup><a href="#source-13">13</a></sup> In 2026, IBM ran 70 logical qubits<sup><a href="#source-14">14</a></sup>, and Quantinuum reported logical qubits with just five errors per million operations.<sup><a href="#source-15">15</a></sup></li>
+  <li><strong>Attacks keep getting cheaper.</strong> In 2019, breaking RSA-2048 needed an estimated 20 million qubits. In 2025, under one million.<sup><a href="#source-8">8</a></sup> For elliptic curves, under half a million.<sup><a href="#source-11">11</a></sup></li>
+  <li><strong>Roadmaps:</strong> IBM, Google and Quantinuum all aim for an error-corrected quantum computer around 2029.<sup><a href="#source-14">14</a>, <a href="#source-15">15</a></sup> Not enough to break a key yet, but the step before.</li>
+</ul>
+
+<h2 id="when">7. When?</h2>
+
+<p><img src="/assets/images/2026-12-17-10-things-every-it-professional-should-know-about-quantum-computing/chapter-07.jpg" alt="A timeline: NIST deprecates RSA and elliptic curves after 2030 and disallows them after 2035, Canada migrates its key systems by 2031 and all by 2035" /></p>
+
+<ul>
+  <li><strong>Nobody knows for sure.</strong> In the Global Risk Institute’s latest expert survey, a code-breaking quantum computer is quite possible by 2035, and likely by 2040.<sup><a href="#source-16">16</a></sup></li>
+  <li><strong>Governments plan accordingly.</strong> NIST will deprecate RSA and elliptic curves after 2030, and disallow them after 2035.<sup><a href="#source-2">2</a></sup> Canada’s government aims to migrate its key systems by 2031, and all of them by 2035.<sup><a href="#source-3">3</a></sup></li>
+  <li><strong>Years, not days:</strong> about the time a careful migration takes. No need to panic, and no reason to wait.</li>
+</ul>
+
+<h2 id="the-fix">8. The fix: post-quantum cryptography</h2>
+
+<p><img src="/assets/images/2026-12-17-10-things-every-it-professional-should-know-about-quantum-computing/chapter-08.jpg" alt="NIST, 2024: ML-KEM for key exchange, ML-DSA for signatures, SLH-DSA as backup signatures, replacing RSA, Diffie-Hellman and elliptic curves" /></p>
+
+<p>The replacement is ready. Post-quantum cryptography uses new algorithms built on math with no hidden repeating pattern for a quantum computer to find. It runs on existing computers: no quantum hardware needed, it’s a software and configuration change.</p>
+
+<ul>
+  <li><strong>ML-KEM</strong> replaces RSA and Diffie-Hellman for exchanging keys.<sup><a href="#source-1">1</a></sup></li>
+  <li><strong>ML-DSA</strong> replaces RSA and elliptic-curve signatures.<sup><a href="#source-1">1</a></sup></li>
+  <li><strong>A third standard</strong>, SLH-DSA, based only on hash functions, is a conservative backup.<sup><a href="#source-1">1</a></sup></li>
+</ul>
+
+<p>NIST published these first three standards in 2024, after an eight-year public competition. And they’re already running: Chrome, Firefox, Safari and Cloudflare use hybrid key exchange by default, the classic algorithm and ML-KEM together, safe as long as either one holds.<sup><a href="#source-17">17</a></sup></p>
+
+<p>The trade-off is bigger keys: about 1,200 bytes instead of 32. Still fast, but worth testing: some older network devices mishandle the bigger messages.<sup><a href="#source-17">17</a></sup></p>
+
+<h2 id="what-to-replace">9. What to replace, as of late 2026</h2>
+
+<p><img src="/assets/images/2026-12-17-10-things-every-it-professional-should-know-about-quantum-computing/chapter-09.jpg" alt="Web servers and load balancers: hybrid key exchange X25519MLKEM768, in OpenSSL 3.5 and later, AWS and Google Cloud load balancers" /></p>
+
+<ul>
+  <li><strong>Web servers and load balancers:</strong> the step is that same hybrid key exchange, with ML-KEM (X25519MLKEM768). OpenSSL 3.5, and AWS and Google Cloud load balancers, support it.<sup><a href="#source-17">17</a></sup></li>
+  <li><strong>TLS certificates</strong> can stay RSA or elliptic-curve for now. They’re signatures, which can wait: forging one needs a working quantum computer at the time of the attack. Also, public certificate authorities don’t issue post-quantum certificates yet. The move to ML-DSA comes when they do.<sup><a href="#source-18">18</a></sup></li>
+  <li><strong>SSH:</strong> OpenSSH 9 and later already protect the key exchange by default, and version 10 uses ML-KEM. Older servers and clients are worth updating.<sup><a href="#source-17">17</a></sup></li>
+  <li><strong>SSH keys</strong>, RSA or elliptic-curve, are signatures, so they’re less urgent. OpenSSH 10.6 added hybrid ML-DSA keys, a good switch once all servers and clients support them.<sup><a href="#source-17">17</a></sup></li>
+  <li><strong>VPNs</strong> carry lots of long-lived data, so they’re a priority. The question for VPN vendors: when will their tunnels support ML-KEM?<sup><a href="#source-19">19</a></sup></li>
+  <li><strong>Code signing and firmware:</strong> for devices that stay in service ten years or more, the guidance is ML-DSA, or hash-based signatures like LMS.<sup><a href="#source-6">6</a></sup></li>
+  <li><strong>Stored data</strong> is fine with AES. For archives meant to last decades, the NSA’s guidance calls for AES-256 rather than AES-128.<sup><a href="#source-6">6</a></sup></li>
+</ul>
+
+<h2 id="how-to-prepare">10. How to prepare: five steps</h2>
+
+<p><img src="/assets/images/2026-12-17-10-things-every-it-professional-should-know-about-quantum-computing/chapter-10.jpg" alt="Step 1, inventory: certificates, SSH, VPNs, applications, devices and vendors' products" /></p>
+
+<p>Published guidance points to five steps:<sup><a href="#source-3">3</a>, <a href="#source-4">4</a></sup></p>
+
+<ol>
+  <li><strong>Inventory:</strong> where RSA and elliptic curves are used: certificates, SSH, VPNs, applications, devices, and vendors’ products.</li>
+  <li><strong>Priorities:</strong> data that must stay secret for years, and systems exposed to the internet, come first.</li>
+  <li><strong>Vendors:</strong> asking them for their post-quantum roadmap, and making it part of purchases and contract renewals.</li>
+  <li><strong>Crypto-agility:</strong> systems able to switch algorithms with a configuration change, not a rewrite.<sup><a href="#source-5">5</a></sup></li>
+  <li><strong>Updates:</strong> keeping software up to date. Much of the protection arrives with regular updates, as it already did in browsers and OpenSSH.<sup><a href="#source-17">17</a></sup></li>
+</ol>
+
+<h2 id="in-short">In short</h2>
+
+<p>Quantum computers aren’t magic, and they’re not here yet. They threaten one kind of math, the fix is standardized, and there is time to switch, calmly.</p>
+
+<h2 id="about">About OpCode Video</h2>
+
+<p>This guide and its video were made by OpCode Video, which helps small businesses create quality video ads, in French and English. <a href="https://opcodevideo.com/">Discover OpCode Video</a></p>
+
+<h2 id="sources">Sources</h2>
+
+<ol class="small">
+  <li id="source-1">NIST, FIPS <a href="https://csrc.nist.gov/pubs/fips/203/final">203</a>, <a href="https://csrc.nist.gov/pubs/fips/204/final">204</a> and <a href="https://csrc.nist.gov/pubs/fips/205/final">205</a>: the first post-quantum cryptography standards, 2024</li>
+  <li id="source-2">NIST IR 8547, <a href="https://csrc.nist.gov/pubs/ir/8547/final">Transition to post-quantum cryptography standards</a>, 2026</li>
+  <li id="source-3">Canadian Centre for Cyber Security, <a href="https://www.cyber.gc.ca/en/guidance/roadmap-migration-post-quantum-cryptography-government-canada-itsm40001">Roadmap for the migration to post-quantum cryptography for the Government of Canada (ITSM.40.001)</a>, 2025</li>
+  <li id="source-4">CISA, NSA and NIST, <a href="https://www.cisa.gov/resources-tools/resources/quantum-readiness-migration-post-quantum-cryptography">Quantum-Readiness: Migration to Post-Quantum Cryptography</a>, 2023</li>
+  <li id="source-5">NIST CSWP 39, <a href="https://csrc.nist.gov/pubs/cswp/39/considerations-for-achieving-cryptographic-agility/final">Considerations for achieving cryptographic agility</a>, 2025</li>
+  <li id="source-6">NSA, <a href="https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF">CNSA Suite 2.0 and Quantum Computing FAQ</a> (PDF), 2026; NIST SP 800-208, <a href="https://csrc.nist.gov/pubs/sp/800/208/final">stateful hash-based signatures (LMS, XMSS)</a></li>
+  <li id="source-7">Shor, <a href="https://doi.org/10.1109/SFCS.1994.365700">Algorithms for quantum computation</a>, 1994; Mosca, <a href="https://eprint.iacr.org/2015/1075">Cybersecurity in an era with quantum computers</a>, 2015</li>
+  <li id="source-8">Gidney, <a href="https://arxiv.org/abs/2505.15917">How to factor 2048 bit RSA integers with less than a million noisy qubits</a>, 2025; <a href="https://arxiv.org/abs/1905.09749">Gidney and Ekerå</a>, 2019</li>
+  <li id="source-9">Gidney, <a href="https://algassert.com/post/2500">Why haven't quantum computers factored 21 yet?</a>, 2025; Smolin et al., <a href="https://arxiv.org/abs/1301.7007">Pretending to factor large numbers on a quantum computer</a>, 2013</li>
+  <li id="source-10">Boudot et al., <a href="https://caramba.loria.fr/rsa250.txt">Factorization of RSA-250</a>, 2020; NIST SP 800-57 Part 1 Rev. 5, <a href="https://doi.org/10.6028/NIST.SP.800-57pt1r5">comparable security strengths (RSA key sizes)</a></li>
+  <li id="source-11">Babbush, Gidney et al., <a href="https://arxiv.org/abs/2603.28846">Securing elliptic curve cryptocurrencies against quantum vulnerabilities</a>, 2026</li>
+  <li id="source-12">Signal, <a href="https://signal.org/blog/pqxdh/">Quantum resistance and the Signal protocol</a>, 2023</li>
+  <li id="source-13">Google Quantum AI, <a href="https://blog.google/technology/research/google-willow-quantum-chip/">Willow</a>, <a href="https://arxiv.org/abs/2408.13687">quantum error correction below threshold</a>, 2024</li>
+  <li id="source-14">IBM, <a href="https://newsroom.ibm.com/2026-07-30-ibm-and-the-university-of-chicago-demonstrate-quantum-advantage,-establishing-trusted-quantum-computation-on-logical-circuits">70 logical qubits</a>, and <a href="https://www.ibm.com/quantum/blog/large-scale-ftqc">The path to large-scale fault-tolerant quantum computing (Starling)</a></li>
+  <li id="source-15">Quantinuum, <a href="https://arxiv.org/abs/2511.05465">Helios</a> and <a href="https://www.quantinuum.com/press-releases/quantinuum-breaks-error-correction-world-record-by-10x-validating-its-leading-path-to-fault-tolerant-quantum-computing-by-2029">error-correction world record</a>, 2026</li>
+  <li id="source-16">Global Risk Institute, <a href="https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/">Quantum Threat Timeline Report</a>, 2025</li>
+  <li id="source-17"><a href="https://www.openssh.com/releasenotes.html">OpenSSH 9.0, 10.0 and 10.6 release notes</a>; <a href="https://openssl-library.org/post/2025-04-08-openssl-35-final-release/">OpenSSL 3.5</a>; <a href="https://security.googleblog.com/2024/09/a-new-path-for-kyber-on-web.html">Chrome</a>, <a href="https://firefox-admin-docs.mozilla.org/reference/policies/postquantumkeyagreementenabled/">Firefox</a>, <a href="https://support.apple.com/en-gb/122756">Apple</a>, <a href="https://radar.cloudflare.com/post-quantum">Cloudflare</a>, <a href="https://aws.amazon.com/about-aws/whats-new/2025/11/network-load-balancers-post-quantum-key-exchange-tls">AWS</a> and <a href="https://docs.cloud.google.com/load-balancing/docs/ssl-policies-concepts">Google Cloud</a> docs</li>
+  <li id="source-18">CA/Browser Forum, server certificate working group minutes on ML-DSA, 2026: <a href="https://cabforum.org/2026/10/22/2026-10-22-minutes-of-the-server-certificate-working-group/">October 22</a> and <a href="https://cabforum.org/2026/11/05/2026-11-05-minutes-of-the-server-certificate-working-group/">November 5</a></li>
+  <li id="source-19"><a href="https://www.rfc-editor.org/rfc/rfc9370">RFC 9370, multiple key exchanges in IKEv2</a></li>
+</ol>
+
+  </div><a class="u-url" href="/tech/10-things-every-it-professional-should-know-about-quantum-computing/" hidden></a>
+</article>
+</div>
+
+<div class="container">
+  <hr>
+  <footer><p class="float-start"><a title="Privacy Policy" href="/en/privacy-policy/">Privacy Policy</a></p>
+    <p class="float-end">&copy; OpCode Solutions 2026</p>
+  </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+  integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+
+
+</body>
+</html>

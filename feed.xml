@@ -3,13 +3,24 @@
   <generator uri="https://jekyllrb.com/" version="4.3.4">Jekyll</generator>
   <link href="https://opcodesolutions.com/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://opcodesolutions.com/" rel="alternate" type="text/html"/>
-  <updated>2026-12-06T07:36:48-05:00</updated>
+  <updated>2026-12-17T08:10:11-05:00</updated>
   <id>https://opcodesolutions.com/feed.xml</id>
   <title type="html">OpCode Solutions</title>
   <subtitle>Optimize Your Processes</subtitle>
   <author>
     <name>OpCode Solutions</name>
   </author>
+  <entry>
+    <title type="html">10 things every IT professional should know about quantum computing</title>
+    <link href="https://opcodesolutions.com/tech/10-things-every-it-professional-should-know-about-quantum-computing/" rel="alternate" type="text/html" title="10 things every IT professional should know about quantum computing"/>
+    <published>2026-12-17T00:00:00-05:00</published>
+    <updated>2026-12-17T00:00:00-05:00</updated>
+    <id>https://opcodesolutions.com/tech/10-things-every-it-professional-should-know-about-quantum-computing</id>
+    <author>
+      <name>OpCode Solutions</name>
+    </author>
+    <summary type="html"><![CDATA[What a quantum computer can break, when, and how to prepare: RSA, elliptic curves, post-quantum cryptography, and what to replace in servers, certificates, SSH and VPNs.]]></summary>
+  </entry>
   <entry>
     <title type="html">A/B Testing Landing Pages When Launching New Product</title>
     <link href="https://opcodesolutions.com/tech/a-b-testing-landing-pages-when-launching-new-product/" rel="alternate" type="text/html" title="A/B Testing Landing Pages When Launching New Product"/>
@@ -36,12 +47,12 @@
     <title type="html">Debian -bash: envsubst: command not found</title>
     <link href="https://opcodesolutions.com/tech/debian-bash-envsubst-command-not-found/" rel="alternate" type="text/html" title="Debian -bash: envsubst: command not found"/>
     <published>2022-12-04T00:00:00-05:00</published>
-    <updated>2026-03-08T00:00:00-05:00</updated>
+    <updated>2026-12-17T00:00:00-05:00</updated>
     <id>https://opcodesolutions.com/tech/debian-bash-envsubst-command-not-found</id>
     <author>
       <name>OpCode Solutions</name>
     </author>
-    <summary type="html"><![CDATA[Solution]]></summary>
+    <summary type="html"><![CDATA[envsubst is missing on minimal Debian installs: install it with the gettext-base package.]]></summary>
   </entry>
   <entry>
     <title type="html">Script to automate VM creation on Proxmox VE</title>
@@ -58,12 +69,12 @@
     <title type="html">Debian -bash: netstat: command not found</title>
     <link href="https://opcodesolutions.com/tech/debian-bash-netstat-command-not-found/" rel="alternate" type="text/html" title="Debian -bash: netstat: command not found"/>
     <published>2022-12-01T00:00:00-05:00</published>
-    <updated>2026-03-08T00:00:00-05:00</updated>
+    <updated>2026-12-17T00:00:00-05:00</updated>
     <id>https://opcodesolutions.com/tech/debian-bash-netstat-command-not-found</id>
     <author>
       <name>OpCode Solutions</name>
     </author>
-    <summary type="html"><![CDATA[Solution]]></summary>
+    <summary type="html"><![CDATA[netstat is not installed by default on recent Debian versions: install it with the net-tools package.]]></summary>
   </entry>
   <entry>
     <title type="html">Increase disk size of Debian cloud image</title>
@@ -91,12 +102,12 @@
     <title type="html">ImageIO.read() causes OutOfMemoryError</title>
     <link href="https://opcodesolutions.com/tech/imageio-read-causes-outofmemoryerror/" rel="alternate" type="text/html" title="ImageIO.read() causes OutOfMemoryError"/>
     <published>2014-11-24T00:00:00-05:00</published>
-    <updated>2026-03-08T00:00:00-05:00</updated>
+    <updated>2026-12-17T00:00:00-05:00</updated>
     <id>https://opcodesolutions.com/tech/imageio-read-causes-outofmemoryerror</id>
     <author>
       <name>OpCode Solutions</name>
     </author>
-    <summary type="html"><![CDATA[The problem]]></summary>
+    <summary type="html"><![CDATA[A thumbnail made with Image.getScaledInstance() keeps the full-size image in memory, so ImageIO.read() runs out of memory after a few dozen images. The cause and the fix.]]></summary>
   </entry>
   <entry>
     <title type="html">HTTPS Wildcard Subdomain: DNS + Apache + Tomcat Config</title>

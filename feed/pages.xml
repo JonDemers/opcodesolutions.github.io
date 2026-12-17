@@ -3,7 +3,7 @@
   <generator uri="https://jekyllrb.com/" version="4.3.4">Jekyll</generator>
   <link href="https://opcodesolutions.com/feed/pages.xml" rel="self" type="application/atom+xml"/>
   <link href="https://opcodesolutions.com/" rel="alternate" type="text/html"/>
-  <updated>2026-12-06T07:36:48-05:00</updated>
+  <updated>2026-12-17T08:10:11-05:00</updated>
   <id>https://opcodesolutions.com/feed/pages.xml</id>
   <title type="html">OpCode Solutions | Pages</title>
   <subtitle>Optimize Your Processes</subtitle>
@@ -69,7 +69,7 @@
     <title type="html">Politique de confidentialité de Solutions OpCode</title>
     <link href="https://opcodesolutions.com/fr/politique-de-confidentialite/" rel="alternate" type="text/html" title="Politique de confidentialité de Solutions OpCode"/>
     <published>2023-11-19T00:00:00-05:00</published>
-    <updated>2026-12-06T00:00:00-05:00</updated>
+    <updated>2026-12-17T00:00:00-05:00</updated>
     <id/>
     <author>
       <name>OpCode Solutions</name>
@@ -80,7 +80,7 @@
     <title type="html">OpCode Solutions Privacy Policy</title>
     <link href="https://opcodesolutions.com/en/privacy-policy/" rel="alternate" type="text/html" title="OpCode Solutions Privacy Policy"/>
     <published>2023-11-17T00:00:00-05:00</published>
-    <updated>2026-12-06T00:00:00-05:00</updated>
+    <updated>2026-12-17T00:00:00-05:00</updated>
     <id/>
     <author>
       <name>OpCode Solutions</name>
@@ -157,7 +157,7 @@
     <title type="html">Home</title>
     <link href="https://opcodesolutions.com/" rel="alternate" type="text/html" title="Home"/>
     <published>2023-10-09T00:00:00-04:00</published>
-    <updated>2026-12-05T00:00:00-05:00</updated>
+    <updated>2026-12-17T00:00:00-05:00</updated>
     <id/>
     <author>
       <name>OpCode Solutions</name>
@@ -168,7 +168,7 @@
     <title type="html">Home</title>
     <link href="https://opcodesolutions.com/en/" rel="alternate" type="text/html" title="Home"/>
     <published>2023-10-09T00:00:00-04:00</published>
-    <updated>2026-12-05T00:00:00-05:00</updated>
+    <updated>2026-12-17T00:00:00-05:00</updated>
     <id/>
     <author>
       <name>OpCode Solutions</name>
@@ -190,7 +190,7 @@
     <title type="html">Hosting</title>
     <link href="https://opcodesolutions.com/en/hosting/" rel="alternate" type="text/html" title="Hosting"/>
     <published>2023-10-09T00:00:00-04:00</published>
-    <updated>2026-12-05T00:00:00-05:00</updated>
+    <updated>2026-12-17T00:00:00-05:00</updated>
     <id/>
     <author>
       <name>OpCode Solutions</name>
@@ -201,7 +201,7 @@
     <title type="html">Demo</title>
     <link href="https://opcodesolutions.com/en/demo/" rel="alternate" type="text/html" title="Demo"/>
     <published>2023-10-09T00:00:00-04:00</published>
-    <updated>2026-12-05T00:00:00-05:00</updated>
+    <updated>2026-12-17T00:00:00-05:00</updated>
     <id/>
     <author>
       <name>OpCode Solutions</name>
@@ -223,7 +223,7 @@
     <title type="html">Pricing</title>
     <link href="https://opcodesolutions.com/en/pricing/" rel="alternate" type="text/html" title="Pricing"/>
     <published>2023-10-09T00:00:00-04:00</published>
-    <updated>2026-12-05T00:00:00-05:00</updated>
+    <updated>2026-12-17T00:00:00-05:00</updated>
     <id/>
     <author>
       <name>OpCode Solutions</name>
@@ -234,7 +234,7 @@
     <title type="html">Solutions</title>
     <link href="https://opcodesolutions.com/en/solutions/" rel="alternate" type="text/html" title="Solutions"/>
     <published>2023-10-09T00:00:00-04:00</published>
-    <updated>2026-12-05T00:00:00-05:00</updated>
+    <updated>2026-12-17T00:00:00-05:00</updated>
     <id/>
     <author>
       <name>OpCode Solutions</name>
@@ -245,7 +245,7 @@
     <title type="html">Accueil</title>
     <link href="https://opcodesolutions.com/fr/" rel="alternate" type="text/html" title="Accueil"/>
     <published>2023-10-09T00:00:00-04:00</published>
-    <updated>2026-12-05T00:00:00-05:00</updated>
+    <updated>2026-12-17T00:00:00-05:00</updated>
     <id/>
     <author>
       <name>OpCode Solutions</name>
@@ -267,7 +267,7 @@
     <title type="html">Hébergement</title>
     <link href="https://opcodesolutions.com/fr/hebergement/" rel="alternate" type="text/html" title="Hébergement"/>
     <published>2023-10-09T00:00:00-04:00</published>
-    <updated>2026-12-05T00:00:00-05:00</updated>
+    <updated>2026-12-17T00:00:00-05:00</updated>
     <id/>
     <author>
       <name>OpCode Solutions</name>
@@ -289,7 +289,7 @@
     <title type="html">Nos Prix</title>
     <link href="https://opcodesolutions.com/fr/prix/" rel="alternate" type="text/html" title="Nos Prix"/>
     <published>2023-10-09T00:00:00-04:00</published>
-    <updated>2026-12-05T00:00:00-05:00</updated>
+    <updated>2026-12-17T00:00:00-05:00</updated>
     <id/>
     <author>
       <name>OpCode Solutions</name>
@@ -300,7 +300,7 @@
     <title type="html">Démo</title>
     <link href="https://opcodesolutions.com/fr/demo/" rel="alternate" type="text/html" title="Démo"/>
     <published>2023-10-09T00:00:00-04:00</published>
-    <updated>2026-12-05T00:00:00-05:00</updated>
+    <updated>2026-12-17T00:00:00-05:00</updated>
     <id/>
     <author>
       <name>OpCode Solutions</name>
@@ -311,7 +311,7 @@
     <title type="html">Solutions</title>
     <link href="https://opcodesolutions.com/fr/solutions/" rel="alternate" type="text/html" title="Solutions"/>
     <published>2023-10-09T00:00:00-04:00</published>
-    <updated>2026-12-05T00:00:00-05:00</updated>
+    <updated>2026-12-17T00:00:00-05:00</updated>
     <id/>
     <author>
       <name>OpCode Solutions</name>

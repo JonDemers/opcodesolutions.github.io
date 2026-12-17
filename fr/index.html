@@ -1,11 +1,8 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  
-
   <meta charset="utf-8" />
   <script src="https://api.opcodesolutions.com/opcode.js" defer></script>
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Développeur d&#39;applications pour entreprises. Optimisez votre entreprise." />
   <meta name="author" content="Solutions OpCode" />
@@ -19,10 +16,11 @@
   <meta property="og:site_name" content="Solutions OpCode" />
   <meta property="og:type" content="website" />
 
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/css/bootstrap.min.css"
-    integrity="sha384-HSMxcRTRxnN+Bdg0JdbxYKrThecOKuH5zCYotlSAcp1+c8xmyTe9GYg1l9a69psu" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/css/bootstrap-theme.min.css"
-    integrity="sha384-6pzBo3FDv/PJ8r2KRkGHifhEocL+1X2rVCTTkUfGk7/0pbek5mMa1upzvWbrUbOZ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+    integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..700&display=swap">
   <link rel="stylesheet" href="/style.css" />
 
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -42,50 +40,46 @@
 </head>
 <body>
 
-<nav class="navbar navbar-inverse navbar-fixed-top" role="navigation">
+<nav class="navbar navbar-expand-md navbar-dark bg-dark fixed-top">
   <div class="container">
-    <div class="navbar-header">
-      <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
-        <span class="sr-only">Changer la navigation</span> <span class="icon-bar"></span> <span
-          class="icon-bar"></span> <span class="icon-bar"></span>
-      </button>
-      <a title="Solutions OpCode" class="navbar-brand" href="/fr/">
-        <nobr><img alt="OpCode" width="20" height="20" src="/logo.svg" /> <span  style="color: white" >OpCode</span></nobr>
-      </a>
-    </div>
+    <a title="Solutions OpCode" class="navbar-brand active" href="/fr/">
+      <img alt="OpCode" width="20" height="20" src="/logo.svg" /> OpCode
+    </a>
+    <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
+      aria-label="Changer la navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
     <div class="navbar-collapse collapse">
-      <ul class="nav navbar-nav"><li class="dropdown ">
-          <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true"
-            aria-expanded="false">Développement <span class="caret"></span></a>
-          <ul class="dropdown-menu"><li ><a href="/fr/solutions/">Solutions</a></li>
-            <li ><a href="/fr/demo/">Démo</a></li>
-            <li ><a href="/fr/prix/">Nos Prix</a></li>
-            <li ><a href="/fr/hebergement/">Hébergement</a></li>
+      <ul class="navbar-nav me-auto"><li class="nav-item dropdown">
+          <a href="#" class="nav-link dropdown-toggle " data-bs-toggle="dropdown" role="button"
+            aria-expanded="false">Développement</a>
+          <ul class="dropdown-menu"><li><a class="dropdown-item" href="/fr/solutions/">Solutions</a></li>
+            <li><a class="dropdown-item" href="/fr/demo/">Démo</a></li>
+            <li><a class="dropdown-item" href="/fr/prix/">Nos Prix</a></li>
+            <li><a class="dropdown-item" href="/fr/hebergement/">Hébergement</a></li>
             
           </ul>
-        </li><li class="dropdown ">
-          <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true"
-            aria-expanded="false">SaaS <span class="caret"></span></a>
-          <ul class="dropdown-menu"><li ><a href="/fr/saas/transfert-de-fichiers/solution-de-partage-de-fichiers-securise/">Partage de Fichiers Sécurisé</a></li>
+        </li><li class="nav-item dropdown">
+          <a href="#" class="nav-link dropdown-toggle " data-bs-toggle="dropdown" role="button"
+            aria-expanded="false">SaaS</a>
+          <ul class="dropdown-menu"><li><a class="dropdown-item" href="/fr/saas/transfert-de-fichiers/solution-de-partage-de-fichiers-securise/">Partage de Fichiers Sécurisé</a></li>
             
           </ul>
-        </li><li ><a href="/tech/">Tech Blog</a></li>
-        <li ><a href="/fr/contact/">Contact</a></li>
+        </li><li class="nav-item"><a class="nav-link" href="/tech/">Tech Blog</a></li>
+        <li class="nav-item"><a class="nav-link" href="/fr/contact/">Contact</a></li>
         
       </ul>
-      <ul class="nav navbar-nav navbar-right">
-        <li><a href="/" hreflang="en" lang="en">English</a></li>
-        <li>
-          <div class="navbar-form"><a class="btn btn-primary" href="https://clients.opcodesolutions.com/" role="button"
-              target="_blank"><b>Espace Client</b></a></div>
-        </li>
+      <ul class="navbar-nav align-items-md-center">
+        <li class="nav-item"><a class="nav-link" href="/" hreflang="en" lang="en">English</a></li>
+        <li class="nav-item ms-md-3"><a class="btn btn-primary" href="https://clients.opcodesolutions.com/" role="button"
+            target="_blank"><b>Espace Client</b></a></li>
       </ul>
     </div>
   </div>
 </nav>
   <div class="jumbotron">
     <div class="container">
-      <h1>Applications pour Entreprises</h1>
+      <h1><span class="text-brand">Technologie</span> pour Entreprises</h1>
       <p>Au-delà d'un site web et d'un blog, nous développons des applications pour entreprises. Nos solutions sur mesure
         feront grandir votre entreprise de plusieurs façons.</p>
       <p>
@@ -98,7 +92,7 @@
     <div class="row">
       <div class="col-md-4">
         <h2>
-          <span class="glyphicon glyphicon-ok"></span> Accessible
+          Accessible
         </h2>
         <p>Vivez au présent et gérez vos affaires en tout temps. Peu importe quand et où vous êtes, vous pouvez garder un oeil
           sur vos affaires et faire avancer les choses. Tout ce dont vous avez besoin est d'un accès internet: ordinateur, tablette,
@@ -109,7 +103,7 @@
       </div>
       <div class="col-md-4">
         <h2>
-          <span class="glyphicon glyphicon-ok"></span> Abordable
+          Abordable
         </h2>
         <p>Nos prix sont très compétitifs. Nous simplifions les méthodes de travail et choisissons soigneusement chaque élément de
           technologie. Nous sauvons du temps, vous économisez de l'argent. Spécifiez vos besoins et nous ferons un estimé
@@ -120,7 +114,7 @@
       </div>
       <div class="col-md-4">
         <h2>
-          <span class="glyphicon glyphicon-ok"></span> Autogéré
+          Autogéré
         </h2>
         <p>Aucune aptitude technique n'est requise. L'hébergement autogéré vous offre la tranquillité d'esprit. Nous prenons en
           charge la copie de vos données, les mises à jour du système et plus. Concentrez-vous sur votre entreprise, et non sur vos
@@ -135,17 +129,13 @@
 
 <div class="container">
   <hr>
-  <footer><p class="pull-left"><a title="Politique de confidentialité" href="/fr/politique-de-confidentialite/">Politique de confidentialité</a></p>
-    <p class="pull-right">&copy; Solutions OpCode 2024</p>
+  <footer><p class="float-start"><a title="Politique de confidentialité" href="/fr/politique-de-confidentialite/">Politique de confidentialité</a></p>
+    <p class="float-end">&copy; Solutions OpCode 2026</p>
   </footer>
 </div>
 
-
-
-<script src="https://code.jquery.com/jquery-1.12.4.min.js"
-  integrity="sha384-nvAa0+6Qg9clwYCGGPpDQLVpLNn0fRaROjHqs13t4Ggj3Ez50XnGQqc/r8MhnRDZ" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/js/bootstrap.min.js"
-  integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+  integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
 
 
 </body>
