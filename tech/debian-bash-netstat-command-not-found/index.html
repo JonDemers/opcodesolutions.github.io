@@ -4,13 +4,13 @@
   <meta charset="utf-8" />
   <script src="https://api.opcodesolutions.com/opcode.js" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="netstat is not installed by default on recent Debian versions: install it with the net-tools package." />
+  <meta name="description" content="Fix &quot;-bash: netstat: command not found&quot; on Debian and Ubuntu: install net-tools, or use ss and ip, already installed, with the equivalent of each netstat command." />
   <meta name="author" content="OpCode Solutions" />
   <title>Debian -bash: netstat: command not found | OpCode Solutions</title>
   <link rel="canonical" href="https://opcodesolutions.com/tech/debian-bash-netstat-command-not-found/" />
   <meta property="og:title" content="Debian -bash: netstat: command not found" />
   <meta property="og:locale" content="en_CA" />
-  <meta property="og:description" content="netstat is not installed by default on recent Debian versions: install it with the net-tools package." />
+  <meta property="og:description" content="Fix &quot;-bash: netstat: command not found&quot; on Debian and Ubuntu: install net-tools, or use ss and ip, already installed, with the equivalent of each netstat command." />
   <meta property="og:site_name" content="OpCode Solutions" />
   <meta property="og:type" content="website" />
 
@@ -59,9 +59,10 @@
           </ul>
         </li><li class="nav-item dropdown">
           <a href="#" class="nav-link dropdown-toggle " data-bs-toggle="dropdown" role="button"
-            aria-expanded="false">SaaS</a>
+            aria-expanded="false">Products</a>
           <ul class="dropdown-menu"><li><a class="dropdown-item" href="/en/saas/file-transfer/secure-file-sharing-solution/">Secure File Sharing Solution</a></li>
             
+            <li><a class="dropdown-item" href="https://opcodevideo.com/">Motion Graphics Videos</a></li>
           </ul>
         </li><li class="nav-item"><a class="nav-link" href="/tech/">Tech Blog</a></li>
         <li class="nav-item"><a class="nav-link" href="/en/contact/">Contact</a></li>
@@ -88,10 +89,53 @@
   </header>
 
   <div class="post-content e-content" itemprop="articleBody">
-    <h2 id="solution">Solution</h2>
+    <p><code class="language-plaintext highlighter-rouge">netstat</code> lists network connections, listening ports and routes. On a recent Debian server, it often fails like this:</p>
 
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">sudo </span>apt <span class="nb">install </span>net-tools
+<div class="language-console highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gp">$</span><span class="w"> </span>netstat <span class="nt">-tulpn</span>
+<span class="go">-bash: netstat: command not found
+</span></code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">netstat</code> comes from the <code class="language-plaintext highlighter-rouge">net-tools</code> package, which is deprecated and no longer installed by default. Its replacements, <code class="language-plaintext highlighter-rouge">ss</code> and <code class="language-plaintext highlighter-rouge">ip</code> from the <code class="language-plaintext highlighter-rouge">iproute2</code> package, are already installed. There are 2 solutions.</p>
+
+<h2 id="solution-1-install-net-tools">Solution 1. Install net-tools</h2>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">sudo </span>apt update
+<span class="nb">sudo </span>apt <span class="nb">install </span>net-tools
 </code></pre></div></div>
+
+<p>The package has the same name on Ubuntu. It also brings back <code class="language-plaintext highlighter-rouge">ifconfig</code>, <code class="language-plaintext highlighter-rouge">route</code> and <code class="language-plaintext highlighter-rouge">arp</code>.</p>
+
+<h2 id="solution-2-use-ss-and-ip-instead">Solution 2. Use ss and ip instead</h2>
+
+<p><code class="language-plaintext highlighter-rouge">ss</code> takes almost the same options as <code class="language-plaintext highlighter-rouge">netstat</code>, so most commands only change name. Each line below gives the replacement, with the <code class="language-plaintext highlighter-rouge">netstat</code> command it replaces in the comment:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">sudo </span>ss <span class="nt">-tulpn</span>   <span class="c"># netstat -tulpn: listening TCP and UDP ports, with their process</span>
+ss <span class="nt">-tan</span>          <span class="c"># netstat -tan: all TCP connections</span>
+ip route         <span class="c"># netstat -rn, route -n: routing table</span>
+ip <span class="nt">-s</span> <span class="nb">link</span>       <span class="c"># netstat -i: network interfaces and their counters</span>
+ip addr          <span class="c"># ifconfig: IP addresses</span>
+ip neigh         <span class="c"># arp -n: neighbors (ARP and IPv6)</span>
+</code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">sudo</code> is needed with <code class="language-plaintext highlighter-rouge">-p</code> to see the processes of other users, such as a web server.</p>
+
+<h3 id="example-which-process-listens-on-port-80">Example: which process listens on port 80?</h3>
+
+<div class="language-console highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gp">$</span><span class="w"> </span><span class="nb">sudo </span>ss <span class="nt">-tlnp</span> <span class="s1">'sport = :80'</span>
+<span class="go">State  Recv-Q Send-Q Local Address:Port Peer Address:Port Process
+LISTEN 0      511          0.0.0.0:80        0.0.0.0:*     users:(("apache2",pid=812,fd=4))
+</span></code></pre></div></div>
+
+<h2 id="find-the-package-of-any-missing-command">Find the package of any missing command</h2>
+
+<p>The same method works for any “command not found” on Debian: <code class="language-plaintext highlighter-rouge">apt-file</code> searches every package for a file name.</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">sudo </span>apt <span class="nb">install </span>apt-file
+<span class="nb">sudo </span>apt-file update
+apt-file search bin/netstat
+</code></pre></div></div>
+
+<p>It shows that <code class="language-plaintext highlighter-rouge">netstat</code> comes from <code class="language-plaintext highlighter-rouge">net-tools</code>. For another example, see <a href="/tech/debian-bash-envsubst-command-not-found/">Debian -bash: envsubst: command not found</a>.</p>
 
 <p><em>Author: <a href="https://jonathandemers.ca/" title="Jonathan Demers">Jonathan Demers</a>. See on <a href="https://www.linkedin.com/in/jonathan-demers-tech/" title="Jonathan Demers on LinkedIn">LinkedIn</a>.</em></p>
 

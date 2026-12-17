@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <script src="https://api.opcodesolutions.com/opcode.js" defer></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Replace Proxmox VE with plain Debian 13, KVM and libvirt: the hypervisor and every VM defined as code in git, rebuilt with one command, data disks preserved." />
+  <meta name="author" content="OpCode Solutions" />
+  <title>Replacing Proxmox VE with KVM: Debian 13 VMs in one script with virsh and cloud-init | OpCode Solutions</title>
+  <link rel="canonical" href="https://opcodesolutions.com/tech/replacing-proxmox-ve-with-kvm-debian-13-vms-in-one-script-with-virsh-and-cloud-init/" />
+  <meta property="og:title" content="Replacing Proxmox VE with KVM: Debian 13 VMs in one script with virsh and cloud-init" />
+  <meta property="og:locale" content="en_CA" />
+  <meta property="og:description" content="Replace Proxmox VE with plain Debian 13, KVM and libvirt: the hypervisor and every VM defined as code in git, rebuilt with one command, data disks preserved." />
+  <meta property="og:site_name" content="OpCode Solutions" />
+  <meta property="og:type" content="website" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+    integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..700&display=swap">
+  <link rel="stylesheet" href="/style.css" />
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
+  <meta name="msapplication-TileColor" content="#2b5797">
+  <meta name="theme-color" content="#ffffff">
+  <link type="application/atom+xml" rel="alternate" href="https://opcodesolutions.com/feed.xml" title="OpCode Solutions" />
+  <script>
+    function writeMailtoLink(encoded) {
+      var mailto = atob(atob(atob(encoded)));
+      document.write('<a href="mailto:' + mailto + '" target="_blank">' + mailto + '</a>');
+    }
+  </script>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-md navbar-dark bg-dark fixed-top">
+  <div class="container">
+    <a title="OpCode Solutions" class="navbar-brand" href="/en/">
+      <img alt="OpCode" width="20" height="20" src="/logo.svg" /> OpCode
+    </a>
+    <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
+      aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="navbar-collapse collapse">
+      <ul class="navbar-nav me-auto"><li class="nav-item dropdown">
+          <a href="#" class="nav-link dropdown-toggle " data-bs-toggle="dropdown" role="button"
+            aria-expanded="false">Development</a>
+          <ul class="dropdown-menu"><li><a class="dropdown-item" href="/en/solutions/">Solutions</a></li>
+            <li><a class="dropdown-item" href="/en/demo/">Demo</a></li>
+            <li><a class="dropdown-item" href="/en/pricing/">Pricing</a></li>
+            <li><a class="dropdown-item" href="/en/hosting/">Hosting</a></li>
+            
+          </ul>
+        </li><li class="nav-item dropdown">
+          <a href="#" class="nav-link dropdown-toggle " data-bs-toggle="dropdown" role="button"
+            aria-expanded="false">Products</a>
+          <ul class="dropdown-menu"><li><a class="dropdown-item" href="/en/saas/file-transfer/secure-file-sharing-solution/">Secure File Sharing Solution</a></li>
+            
+            <li><a class="dropdown-item" href="https://opcodevideo.com/">Motion Graphics Videos</a></li>
+          </ul>
+        </li><li class="nav-item"><a class="nav-link" href="/tech/">Tech Blog</a></li>
+        <li class="nav-item"><a class="nav-link" href="/en/contact/">Contact</a></li>
+        
+      </ul>
+      <ul class="navbar-nav align-items-md-center">
+        <li class="nav-item"><a class="nav-link" href="/fr/" hreflang="fr" lang="fr">Français</a></li>
+        <li class="nav-item ms-md-3"><a class="btn btn-primary" href="https://clients.opcodesolutions.com/" role="button"
+            target="_blank"><b>Client Login</b></a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<div class="container">
+<article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">Replacing Proxmox VE with KVM: Debian 13 VMs in one script with virsh and cloud-init</h1>
+    <p class="post-meta"><time class="dt-published" datetime="2026-12-17T00:00:00-05:00" itemprop="datePublished">
+        Dec 17, 2026
+      </time></p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <svg viewBox="0 0 520 380" role="img" aria-labelledby="kvm-diagram-title" style="width:100%;height:auto;margin-bottom:1rem;font-family:inherit">
+  <title id="kvm-diagram-title">A workstation with a git repository provisions VMs over SSH on a Debian 13 KVM host. Each VM has an OS disk rebuilt from the cloud image and data disks kept across rebuilds.</title>
+  <defs>
+    <marker id="kvm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0052a3" /></marker>
+  </defs>
+  <rect x="135" y="5" width="250" height="62" rx="8" fill="#eef5ff" stroke="#0052a3" stroke-width="2" />
+  <text x="260" y="31" text-anchor="middle" font-size="17" font-weight="700" fill="#172033">Workstation: git repository</text>
+  <text x="260" y="54" text-anchor="middle" font-size="15" fill="#172033">scripts + cloud-init templates</text>
+  <line x1="260" y1="67" x2="260" y2="110" stroke="#0052a3" stroke-width="2" marker-end="url(#kvm-arrow)" />
+  <text x="270" y="94" font-size="15" fill="#172033">ssh: create-local-vm.sh &lt;name&gt;</text>
+  <rect x="5" y="115" width="510" height="260" rx="10" fill="#f6f7f9" stroke="#172033" stroke-width="2" />
+  <text x="260" y="143" text-anchor="middle" font-size="17" font-weight="700" fill="#172033">Server: Debian 13 + KVM + libvirt</text>
+  <g font-size="15" fill="#172033">
+    <rect x="20" y="158" width="230" height="202" rx="8" fill="#fff" stroke="#0052a3" stroke-width="2" />
+    <text x="135" y="184" text-anchor="middle" font-weight="700">VM: vm1</text>
+    <text x="135" y="206" text-anchor="middle">MAC from the name: same IP</text>
+    <rect x="35" y="220" width="200" height="56" rx="6" fill="#e9ecef" stroke="#adb5bd" />
+    <text x="135" y="243" text-anchor="middle">OS disk (cloud image)</text>
+    <text x="135" y="264" text-anchor="middle" font-weight="700">rebuilt</text>
+    <rect x="35" y="288" width="200" height="56" rx="6" fill="#e5f4dc" stroke="#47b41b" />
+    <text x="135" y="311" text-anchor="middle">Data disks</text>
+    <text x="135" y="332" text-anchor="middle" font-weight="700">kept on rebuild</text>
+    <rect x="270" y="158" width="230" height="202" rx="8" fill="#fff" stroke="#0052a3" stroke-width="2" />
+    <text x="385" y="184" text-anchor="middle" font-weight="700">VM: vm2</text>
+    <text x="385" y="206" text-anchor="middle">MAC from the name: same IP</text>
+    <rect x="285" y="220" width="200" height="56" rx="6" fill="#e9ecef" stroke="#adb5bd" />
+    <text x="385" y="243" text-anchor="middle">OS disk (cloud image)</text>
+    <text x="385" y="264" text-anchor="middle" font-weight="700">rebuilt</text>
+    <rect x="285" y="288" width="200" height="56" rx="6" fill="#e5f4dc" stroke="#47b41b" />
+    <text x="385" y="311" text-anchor="middle">Data disks</text>
+    <text x="385" y="332" text-anchor="middle" font-weight="700">kept on rebuild</text>
+  </g>
+</svg>
+
+<p>Proxmox VE is a capable hypervisor platform, but it has two drawbacks for a small infrastructure:</p>
+
+<ul>
+  <li><strong>Infrastructure as code is harder.</strong> Proxmox has its own installer, web UI and configuration database. The goal here is a server that can be wiped and rebuilt from scripts in a git repository.</li>
+  <li><strong>It doesn’t feel like open source.</strong> Without a paid subscription, every login to the web UI opens a “No valid subscription” dialog. Each login leaves the impression of a sales pitch, and of a product missing a key element until you pay.</li>
+</ul>
+
+<p>Under the hood, Proxmox is Debian with KVM. This tutorial removes the layer on top and uses plain Debian 13 (trixie), KVM, libvirt and cloud-init instead. It replaces the approach of <a href="/tech/script-to-automate-vm-creation-on-proxmox-ve/">Script to automate VM creation on Proxmox VE</a>.</p>
+
+<h2 id="overview">Overview</h2>
+
+<ul>
+  <li><strong>The host:</strong> one bare metal server running Debian 13 with KVM and libvirt.</li>
+  <li><strong>The VMs:</strong> each one boots from the Debian 13 cloud image. cloud-init configures it on first boot, so it’s ready for SSH with your key, like a VM at a cloud provider.</li>
+  <li><strong>Naming:</strong> each VM is identified by its name. Its disks, its MAC address and its configuration folder all derive from that name.</li>
+  <li><strong>Rebuilds:</strong> a VM is disposable. Rebuilding it replaces its OS disk, but keeps its 2 persistent data disks: one on fast storage (databases), one on general-purpose storage (logs, files).</li>
+</ul>
+
+<h2 id="prerequisites">Prerequisites</h2>
+
+<ul>
+  <li>A server with Debian 13 installed, and 2 folders for the data disks: <code class="language-plaintext highlighter-rouge">/mnt/persistent/fast</code> and <code class="language-plaintext highlighter-rouge">/mnt/persistent/general-purpose</code>.</li>
+  <li>A workstation with SSH access to the server.</li>
+  <li>A router that assigns addresses by DHCP, ideally with DHCP reservations.</li>
+</ul>
+
+<h2 id="step-1-prepare-a-64-gb-debian-13-cloud-image">Step 1. Prepare a 64 GB Debian 13 cloud image</h2>
+
+<p>The generic Debian cloud image comes with a disk of only a few GB. Growing it once to 64 GB gives every VM room to spare. This is an update of <a href="/tech/increase-disk-size-of-debian-cloud-image/">Increase disk size of Debian cloud image</a>, using <code class="language-plaintext highlighter-rouge">qemu-nbd</code> to access the partitions directly:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>wget https://cloud.debian.org/images/cloud/trixie/latest/debian-13-genericcloud-amd64.qcow2
+<span class="c"># Validate the checksum against https://cloud.debian.org/images/cloud/trixie/latest/SHA512SUMS</span>
+
+<span class="nb">cp </span>debian-13-genericcloud-amd64.qcow2 debian-13-genericcloud-amd64-64G.qcow2
+qemu-img resize debian-13-genericcloud-amd64-64G.qcow2 64G
+
+<span class="nb">sudo </span>modprobe nbd <span class="nv">max_part</span><span class="o">=</span>10
+<span class="nb">sudo </span>qemu-nbd <span class="nt">-c</span> /dev/nbd0 debian-13-genericcloud-amd64-64G.qcow2
+
+<span class="c"># Move the GPT backup header to the new end of the disk</span>
+<span class="nb">echo</span> <span class="s2">"fix"</span> | <span class="nb">sudo </span>parted <span class="nt">---pretend-input-tty</span> /dev/nbd0 print free
+
+<span class="nb">sudo </span>parted <span class="nt">-s</span> /dev/nbd0 <span class="s2">"resizepart 1 100%"</span> quit
+<span class="nb">sudo </span>e2fsck <span class="nt">-f</span> /dev/nbd0p1
+<span class="nb">sudo </span>resize2fs /dev/nbd0p1
+<span class="nb">sudo </span>qemu-nbd <span class="nt">-d</span> /dev/nbd0
+</code></pre></div></div>
+
+<p>Copy <code class="language-plaintext highlighter-rouge">debian-13-genericcloud-amd64-64G.qcow2</code> to the server’s home folder.</p>
+
+<h2 id="step-2-configure-the-host-as-a-kvm-hypervisor">Step 2. Configure the host as a KVM hypervisor</h2>
+
+<p>Install libvirt, <code class="language-plaintext highlighter-rouge">virt-install</code> and <code class="language-plaintext highlighter-rouge">cloud-localds</code> (from <code class="language-plaintext highlighter-rouge">cloud-image-utils</code>). Cockpit is optional: it adds a web console, useful to see a VM’s screen when SSH doesn’t answer.</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">sudo </span>apt <span class="nt">-y</span> <span class="nb">install </span>virtinst libvirt-daemon-system bridge-utils cloud-image-utils
+<span class="nb">sudo </span>apt <span class="nt">-y</span> <span class="nb">install </span>cockpit cockpit-machines
+</code></pre></div></div>
+
+<p>The VMs should sit on the same network as the server and get their addresses from the router, like any other machine. This requires a network bridge, <code class="language-plaintext highlighter-rouge">br0</code>, in front of the network interface:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">NIC</span><span class="o">=</span><span class="si">$(</span>ip route show default | <span class="nb">awk</span> <span class="s1">'{print $5; exit}'</span><span class="si">)</span>
+<span class="nv">MAC_ADDRESS</span><span class="o">=</span><span class="si">$(</span><span class="nb">hostname</span> | <span class="nb">sha256sum</span> | <span class="nb">sed</span> <span class="s1">'s/^\(..\)\(..\)\(..\)\(..\)\(..\).*$/1a:\1:\2:\3:\4:\5/'</span><span class="si">)</span>
+<span class="nb">sudo tee</span> /etc/network/interfaces.d/br0 <span class="o">&lt;&lt;</span><span class="no">EOF</span><span class="sh">
+auto br0
+iface br0 inet dhcp
+    hwaddress ether </span><span class="nv">$MAC_ADDRESS</span><span class="sh">
+    bridge_ports </span><span class="nv">$NIC</span><span class="sh">
+    bridge_stp off
+    bridge_fd 0
+</span><span class="no">EOF
+</span><span class="nb">sudo sed</span> <span class="nt">-i</span> <span class="s1">'s/^duid$/duid ll/'</span> /etc/dhcpcd.conf
+<span class="nb">sudo sed</span> <span class="nt">-i</span> <span class="s2">"s/iface </span><span class="nv">$NIC</span><span class="s2"> inet .*/iface </span><span class="nv">$NIC</span><span class="s2"> inet manual/"</span> /etc/network/interfaces
+</code></pre></div></div>
+
+<p>The fixed MAC address and the <code class="language-plaintext highlighter-rouge">duid ll</code> setting keep the server’s IP addresses stable (see step 4). Then define a libvirt network named <code class="language-plaintext highlighter-rouge">bridge0</code> that connects the VMs to that bridge, and reboot to apply everything:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">sudo </span>virsh net-define /dev/stdin <span class="o">&lt;&lt;</span><span class="sh">'</span><span class="no">EOF</span><span class="sh">'
+&lt;network&gt;
+  &lt;name&gt;bridge0&lt;/name&gt;
+  &lt;forward mode="bridge"/&gt;
+  &lt;bridge name="br0"/&gt;
+&lt;/network&gt;
+</span><span class="no">EOF
+</span><span class="nb">sudo </span>virsh net-autostart bridge0
+<span class="nb">sudo </span>reboot
+</code></pre></div></div>
+
+<h2 id="step-3-write-the-cloud-init-templates">Step 3. Write the cloud-init templates</h2>
+
+<p>cloud-init reads its configuration from a small ISO image attached to the VM, the <em>seed</em>. It’s built from 2 templates. <code class="language-plaintext highlighter-rouge">cloud-init/user-data.yaml</code> sets the hostname and an admin user with your SSH public key:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">#cloud-config</span>
+<span class="na">hostname</span><span class="pi">:</span> <span class="s">${VM_NAME}</span>
+<span class="na">users</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">admin</span>
+    <span class="na">sudo</span><span class="pi">:</span> <span class="s">ALL=(ALL) NOPASSWD:ALL</span>
+    <span class="na">shell</span><span class="pi">:</span> <span class="s">/bin/bash</span>
+    <span class="na">ssh_authorized_keys</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="s">ssh-ed25519 AAAA... you@workstation</span>
+<span class="na">package_update</span><span class="pi">:</span> <span class="kc">false</span>
+<span class="na">package_upgrade</span><span class="pi">:</span> <span class="kc">false</span>
+<span class="na">runcmd</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="s">mkdir -p /etc/systemd/networkd.conf.d</span>
+  <span class="pi">-</span> <span class="s">printf '[DHCPv6]\nDUIDType=link-layer\n' &gt; /etc/systemd/networkd.conf.d/duid.conf</span>
+  <span class="pi">-</span> <span class="s">systemctl restart systemd-networkd</span>
+</code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">cloud-init/network-config.yaml</code> enables DHCP on the VM’s network interface, whatever its name:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">version</span><span class="pi">:</span> <span class="m">2</span>
+<span class="na">ethernets</span><span class="pi">:</span>
+  <span class="na">id0</span><span class="pi">:</span>
+    <span class="na">match</span><span class="pi">:</span>
+      <span class="na">name</span><span class="pi">:</span> <span class="s2">"</span><span class="s">en*"</span>
+    <span class="na">dhcp4</span><span class="pi">:</span> <span class="kc">true</span>
+</code></pre></div></div>
+
+<h2 id="step-4-create-or-rebuild-a-vm-with-one-script">Step 4. Create or rebuild a VM with one script</h2>
+
+<p>The script <code class="language-plaintext highlighter-rouge">create-local-vm.sh &lt;VM_NAME&gt;</code> runs on the server. It’s idempotent: whether the VM exists or not, the result is the same fresh VM. It starts by deleting the VM, its OS disk and its seed, then copies a fresh OS disk from the image:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">sudo </span>virsh destroy <span class="nv">$VM_NAME</span> <span class="o">||</span> <span class="nb">true
+sudo </span>virsh undefine <span class="nv">$VM_NAME</span> <span class="o">||</span> <span class="nb">true
+
+sudo rm</span> <span class="nt">-f</span> /var/lib/libvirt/images/<span class="nv">$VM_NAME</span><span class="nt">-debian-13-genericcloud-amd64-64G</span>.qcow2
+<span class="nb">sudo rm</span> <span class="nt">-f</span> /var/lib/libvirt/images/<span class="nv">$VM_NAME</span><span class="nt">-seed</span>.iso
+
+<span class="nb">sudo cp </span>debian-13-genericcloud-amd64-64G.qcow2 /var/lib/libvirt/images/<span class="nv">$VM_NAME</span><span class="nt">-debian-13-genericcloud-amd64-64G</span>.qcow2
+</code></pre></div></div>
+
+<p>It fills <code class="language-plaintext highlighter-rouge">${VM_NAME}</code> in the templates with <code class="language-plaintext highlighter-rouge">envsubst</code>, and packs them into the seed with <code class="language-plaintext highlighter-rouge">cloud-localds</code>:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">export </span>VM_NAME
+<span class="nb">cat </span>cloud-init/user-data.yaml | envsubst | <span class="nb">tee</span> <span class="nv">$VM_NAME</span><span class="nt">-user-data</span>.yaml
+<span class="nb">cat </span>cloud-init/network-config.yaml | envsubst | <span class="nb">tee</span> <span class="nv">$VM_NAME</span><span class="nt">-network-config</span>.yaml
+cloud-localds <span class="nt">--network-config</span> <span class="nv">$VM_NAME</span><span class="nt">-network-config</span>.yaml <span class="nv">$VM_NAME</span><span class="nt">-seed</span>.iso <span class="nv">$VM_NAME</span><span class="nt">-user-data</span>.yaml
+<span class="nb">sudo cp</span> <span class="nv">$VM_NAME</span><span class="nt">-seed</span>.iso /var/lib/libvirt/images/
+</code></pre></div></div>
+
+<h3 id="persistent-data-disks">Persistent data disks</h3>
+
+<p>The data disks are created only if they don’t exist yet, so a rebuild finds them as they were:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">if</span> <span class="o">[</span> <span class="o">!</span> <span class="nt">-f</span> /mnt/persistent/fast/<span class="nv">$VM_NAME</span><span class="nt">-disk</span>.qcow2 <span class="o">]</span><span class="p">;</span> <span class="k">then
+  </span><span class="nb">sudo </span>qemu-img create <span class="nt">-f</span> qcow2 /mnt/persistent/fast/<span class="nv">$VM_NAME</span><span class="nt">-disk</span>.qcow2 64G
+<span class="k">fi
+if</span> <span class="o">[</span> <span class="o">!</span> <span class="nt">-f</span> /mnt/persistent/general-purpose/<span class="nv">$VM_NAME</span><span class="nt">-disk</span>.qcow2 <span class="o">]</span><span class="p">;</span> <span class="k">then
+  </span><span class="nb">sudo </span>qemu-img create <span class="nt">-f</span> qcow2 /mnt/persistent/general-purpose/<span class="nv">$VM_NAME</span><span class="nt">-disk</span>.qcow2 256G
+<span class="k">fi</span>
+</code></pre></div></div>
+
+<h3 id="deterministic-mac-address-same-ip-after-a-rebuild">Deterministic MAC address: same IP after a rebuild</h3>
+
+<p>By default, a new VM gets a random MAC address. After each rebuild, the router sees a new device and assigns a new IP address, which breaks DHCP reservations. The fix is to derive the MAC address from the VM’s name:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">MAC_ADDRESS</span><span class="o">=</span><span class="si">$(</span><span class="nb">echo</span> <span class="nv">$VM_NAME</span> | <span class="nb">sha256sum</span> | <span class="nb">sed</span> <span class="s1">'s/^\(..\)\(..\)\(..\)\(..\)\(..\).*$/1a:\1:\2:\3:\4:\5/'</span><span class="si">)</span>
+</code></pre></div></div>
+
+<p>The first byte, <code class="language-plaintext highlighter-rouge">1a</code>, marks the address as <em>locally administered</em>, so it can’t conflict with the address of a real network card. The server’s bridge uses the same technique with its hostname (step 2).</p>
+
+<p>IPv6 needs one more setting. A DHCPv6 server identifies a client by its DUID, not by its MAC address, and systemd-networkd derives its DUID from <code class="language-plaintext highlighter-rouge">/etc/machine-id</code>, which is new on every rebuild. <code class="language-plaintext highlighter-rouge">DUIDType=link-layer</code> in the cloud-init <code class="language-plaintext highlighter-rouge">runcmd</code> (step 3) derives the DUID from the MAC address instead. <code class="language-plaintext highlighter-rouge">duid ll</code> does the same for <code class="language-plaintext highlighter-rouge">dhcpcd</code> on the server. A rebuilt VM now gets back the same IPv4 and IPv6 addresses.</p>
+
+<h3 id="create-the-vm-with-virt-install">Create the VM with virt-install</h3>
+
+<p>Last, <code class="language-plaintext highlighter-rouge">virt-install</code> creates the VM with its OS disk, its seed, its 2 data disks, and its fixed MAC address on the bridge. <code class="language-plaintext highlighter-rouge">discard=unmap</code> lets the qcow2 files shrink when files are deleted inside the VM. <code class="language-plaintext highlighter-rouge">virsh autostart</code> starts the VM when the server boots.</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">sudo </span>virt-install <span class="se">\</span>
+  <span class="nt">--name</span> <span class="nv">$VM_NAME</span> <span class="se">\</span>
+  <span class="nt">--memory</span> <span class="k">${</span><span class="nv">VM_MEMORY</span><span class="p">-1024</span><span class="k">}</span> <span class="se">\</span>
+  <span class="nt">--vcpus</span> 2 <span class="se">\</span>
+  <span class="nt">--disk</span> <span class="nv">path</span><span class="o">=</span>/var/lib/libvirt/images/<span class="nv">$VM_NAME</span><span class="nt">-debian-13-genericcloud-amd64-64G</span>.qcow2,discard<span class="o">=</span>unmap <span class="se">\</span>
+  <span class="nt">--disk</span> <span class="nv">path</span><span class="o">=</span>/var/lib/libvirt/images/<span class="nv">$VM_NAME</span><span class="nt">-seed</span>.iso,device<span class="o">=</span>cdrom <span class="se">\</span>
+  <span class="nt">--disk</span> <span class="nv">path</span><span class="o">=</span>/mnt/persistent/fast/<span class="nv">$VM_NAME</span><span class="nt">-disk</span>.qcow2,discard<span class="o">=</span>unmap <span class="se">\</span>
+  <span class="nt">--disk</span> <span class="nv">path</span><span class="o">=</span>/mnt/persistent/general-purpose/<span class="nv">$VM_NAME</span><span class="nt">-disk</span>.qcow2,discard<span class="o">=</span>unmap <span class="se">\</span>
+  <span class="nt">--import</span> <span class="se">\</span>
+  <span class="nt">--os-variant</span> debian13 <span class="se">\</span>
+  <span class="nt">--network</span> <span class="nv">network</span><span class="o">=</span>bridge0,mac<span class="o">=</span><span class="nv">$MAC_ADDRESS</span> <span class="se">\</span>
+  <span class="nt">--noautoconsole</span> <span class="nt">--wait</span> 0
+
+<span class="nb">sudo </span>virsh autostart <span class="nv">$VM_NAME</span>
+</code></pre></div></div>
+
+<p>The memory defaults to 1 GB. To change it for one VM, the script loads an optional file <code class="language-plaintext highlighter-rouge">&lt;VM_NAME&gt;/0-vm-def.conf</code> containing, for example, <code class="language-plaintext highlighter-rouge">VM_MEMORY=2048</code>.</p>
+
+<h3 id="format-the-data-disks-only-once">Format the data disks only once</h3>
+
+<p>Inside the VM, the data disks appear as <code class="language-plaintext highlighter-rouge">/dev/vdb</code> and <code class="language-plaintext highlighter-rouge">/dev/vdc</code>. The VM’s setup script formats them only if they’re blank, so the data survives every rebuild:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">for </span>disk <span class="k">in </span>vdb vdc<span class="p">;</span> <span class="k">do
+  if</span> <span class="o">!</span> <span class="nb">sudo </span>blkid /dev/<span class="nv">$disk</span><span class="p">;</span> <span class="k">then
+    </span><span class="nb">sudo </span>mkfs.ext4 /dev/<span class="nv">$disk</span>
+  <span class="k">fi
+done</span>
+</code></pre></div></div>
+
+<h2 id="step-5-provision-from-a-workstation">Step 5. Provision from a workstation</h2>
+
+<p>Each VM has a folder in the git repository, named after the VM, with its own <code class="language-plaintext highlighter-rouge">setup-local-host.sh</code>. A first wrapper script, <code class="language-plaintext highlighter-rouge">01-create-remote-vm.sh</code>, copies the scripts to the server, creates the VM, and waits until it answers on SSH:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>scp <span class="nt">-r</span> ./<span class="nv">$VM_NAME</span>/ ./cloud-init/ ../utils.sh create-local-vm<span class="k">*</span> <span class="nv">$HYPERVISOR_HOST</span>:~
+ssh <span class="nv">$HYPERVISOR_HOST</span> <span class="s2">"./create-local-vm.sh </span><span class="nv">$VM_NAME</span><span class="s2">"</span>
+wait_for_vm_ssh <span class="nv">$VM_NAME</span>
+</code></pre></div></div>
+
+<p>A second one, <code class="language-plaintext highlighter-rouge">02-setup-remote-host.sh</code>, copies the VM’s folder into the VM and runs its setup script. Building a VM from scratch, applications included, then becomes a chain of commands:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>./vm/01-create-remote-vm.sh kvm-host vm1 <span class="o">&amp;&amp;</span> <span class="se">\</span>
+./vm/02-setup-remote-host.sh vm1 <span class="o">&amp;&amp;</span> <span class="se">\</span>
+./app/01-deploy-remote-app.sh vm1 my-app
+</code></pre></div></div>
+
+<h2 id="summary">Summary</h2>
+
+<ul>
+  <li>No web UI and no subscription dialog: the hypervisor and every VM are defined as code in git.</li>
+  <li>After the Debian installation, the server and its VMs are built by scripts.</li>
+  <li>Rebuilding a VM takes one command, and keeps its data and its IP addresses.</li>
+</ul>
+
+<p><em>Author: <a href="https://jonathandemers.ca/" title="Jonathan Demers">Jonathan Demers</a>. See on <a href="https://www.linkedin.com/in/jonathan-demers-tech/" title="Jonathan Demers on LinkedIn">LinkedIn</a>.</em></p>
+
+  </div><a class="u-url" href="/tech/replacing-proxmox-ve-with-kvm-debian-13-vms-in-one-script-with-virsh-and-cloud-init/" hidden></a>
+</article>
+</div>
+
+<div class="container">
+  <hr>
+  <footer><p class="float-start"><a title="Privacy Policy" href="/en/privacy-policy/">Privacy Policy</a></p>
+    <p class="float-end">&copy; OpCode Solutions 2026</p>
+  </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+  integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+
+
+</body>
+</html>

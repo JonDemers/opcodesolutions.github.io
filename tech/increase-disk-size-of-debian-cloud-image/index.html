@@ -4,13 +4,13 @@
   <meta charset="utf-8" />
   <script src="https://api.opcodesolutions.com/opcode.js" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Generic Debian cloud images come with small disk size by default: 2GB. We can resize/increase the disk storage after the VM is created, but this is not convenient because we’d..." />
+  <meta name="description" content="Debian cloud images come with a 2 GB disk: grow the image to 32 GB once with qemu-img, parted and resize2fs, so every VM starts with enough space." />
   <meta name="author" content="OpCode Solutions" />
   <title>Increase disk size of Debian cloud image | OpCode Solutions</title>
   <link rel="canonical" href="https://opcodesolutions.com/tech/increase-disk-size-of-debian-cloud-image/" />
   <meta property="og:title" content="Increase disk size of Debian cloud image" />
   <meta property="og:locale" content="en_CA" />
-  <meta property="og:description" content="Generic Debian cloud images come with small disk size by default: 2GB. We can resize/increase the disk storage after the VM is created, but this is not convenient because we’d..." />
+  <meta property="og:description" content="Debian cloud images come with a 2 GB disk: grow the image to 32 GB once with qemu-img, parted and resize2fs, so every VM starts with enough space." />
   <meta property="og:site_name" content="OpCode Solutions" />
   <meta property="og:type" content="website" />
 
@@ -59,9 +59,10 @@
           </ul>
         </li><li class="nav-item dropdown">
           <a href="#" class="nav-link dropdown-toggle " data-bs-toggle="dropdown" role="button"
-            aria-expanded="false">SaaS</a>
+            aria-expanded="false">Products</a>
           <ul class="dropdown-menu"><li><a class="dropdown-item" href="/en/saas/file-transfer/secure-file-sharing-solution/">Secure File Sharing Solution</a></li>
             
+            <li><a class="dropdown-item" href="https://opcodevideo.com/">Motion Graphics Videos</a></li>
           </ul>
         </li><li class="nav-item"><a class="nav-link" href="/tech/">Tech Blog</a></li>
         <li class="nav-item"><a class="nav-link" href="/en/contact/">Contact</a></li>
@@ -82,13 +83,28 @@
     <h1 class="post-title p-name" itemprop="name headline">Increase disk size of Debian cloud image</h1>
     <p class="post-meta"><time class="dt-published" datetime="2022-12-01T00:00:00-05:00" itemprop="datePublished">
         Dec 1, 2022
-      </time>~<time class="dt-modified" datetime="2026-03-08T00:00:00-05:00" itemprop="dateModified">
-          Mar 8, 2026
+      </time>~<time class="dt-modified" datetime="2026-12-17T00:00:00-05:00" itemprop="dateModified">
+          Dec 17, 2026
         </time></p>
   </header>
 
   <div class="post-content e-content" itemprop="articleBody">
-    <p>Generic Debian cloud images come with small disk size by default: <strong>2GB</strong>. We can resize/increase the disk storage after the VM is created, but this is not convenient because we’d have to do this for each VM we create.</p>
+    <svg viewBox="18 0 484 250" role="img" aria-labelledby="resize-diagram-title" style="width:100%;height:auto;margin-bottom:1rem;font-family:inherit">
+  <title id="resize-diagram-title">The 2 GB cloud image is resized to 32 GB with qemu-img, then the root partition and its filesystem are grown with parted and resize2fs to fill the disk.</title>
+  <g font-size="15" fill="#172033">
+    <text x="20" y="24"><tspan font-weight="700">Cloud image:</tspan> 2 GB disk</text>
+    <rect x="20" y="34" width="30" height="40" rx="4" fill="#e5f4dc" stroke="#47b41b" stroke-width="2" />
+    <text x="20" y="108"><tspan font-weight="700">qemu-img resize:</tspan> the disk grows, not the partition</text>
+    <rect x="20" y="118" width="30" height="40" rx="4" fill="#e5f4dc" stroke="#47b41b" stroke-width="2" />
+    <rect x="50" y="118" width="450" height="40" rx="4" fill="#f6f7f9" stroke="#adb5bd" stroke-width="2" stroke-dasharray="6 4" />
+    <text x="275" y="143" text-anchor="middle">30 GB unused space</text>
+    <text x="20" y="192"><tspan font-weight="700">parted + resize2fs:</tspan> the root partition fills the disk</text>
+    <rect x="20" y="202" width="480" height="40" rx="4" fill="#e5f4dc" stroke="#47b41b" stroke-width="2" />
+    <text x="260" y="227" text-anchor="middle" font-weight="700">ext4 root partition: 32 GB</text>
+  </g>
+</svg>
+
+<p>Generic Debian cloud images come with small disk size by default: <strong>2GB</strong>. We can resize/increase the disk storage after the VM is created, but this is not convenient because we’d have to do this for each VM we create.</p>
 
 <p>A better solution is to convert the could image to have bigger disk size by default. In this article we’ll create an Debian cloud image with <strong>32GB</strong> of storage.</p>
 

@@ -3,7 +3,7 @@
   <generator uri="https://jekyllrb.com/" version="4.3.4">Jekyll</generator>
   <link href="https://opcodesolutions.com/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://opcodesolutions.com/" rel="alternate" type="text/html"/>
-  <updated>2026-12-17T08:10:11-05:00</updated>
+  <updated>2026-12-17T13:47:53-05:00</updated>
   <id>https://opcodesolutions.com/feed.xml</id>
   <title type="html">OpCode Solutions</title>
   <subtitle>Optimize Your Processes</subtitle>
@@ -22,6 +22,17 @@
     <summary type="html"><![CDATA[What a quantum computer can break, when, and how to prepare: RSA, elliptic curves, post-quantum cryptography, and what to replace in servers, certificates, SSH and VPNs.]]></summary>
   </entry>
   <entry>
+    <title type="html">Replacing Proxmox VE with KVM: Debian 13 VMs in one script with virsh and cloud-init</title>
+    <link href="https://opcodesolutions.com/tech/replacing-proxmox-ve-with-kvm-debian-13-vms-in-one-script-with-virsh-and-cloud-init/" rel="alternate" type="text/html" title="Replacing Proxmox VE with KVM: Debian 13 VMs in one script with virsh and cloud-init"/>
+    <published>2026-12-17T00:00:00-05:00</published>
+    <updated>2026-12-17T00:00:00-05:00</updated>
+    <id>https://opcodesolutions.com/tech/replacing-proxmox-ve-with-kvm-debian-13-vms-in-one-script-with-virsh-and-cloud-init</id>
+    <author>
+      <name>OpCode Solutions</name>
+    </author>
+    <summary type="html"><![CDATA[Replace Proxmox VE with plain Debian 13, KVM and libvirt: the hypervisor and every VM defined as code in git, rebuilt with one command, data disks preserved.]]></summary>
+  </entry>
+  <entry>
     <title type="html">A/B Testing Landing Pages When Launching New Product</title>
     <link href="https://opcodesolutions.com/tech/a-b-testing-landing-pages-when-launching-new-product/" rel="alternate" type="text/html" title="A/B Testing Landing Pages When Launching New Product"/>
     <published>2023-11-12T00:00:00-05:00</published>
@@ -36,12 +47,12 @@
     <title type="html">Apache Reverse Proxy with Secure TLS WebSocket (wss://)</title>
     <link href="https://opcodesolutions.com/tech/apache-reverse-proxy-with-secure-tls-websocket-wss/" rel="alternate" type="text/html" title="Apache Reverse Proxy with Secure TLS WebSocket (wss://)"/>
     <published>2022-12-13T00:00:00-05:00</published>
-    <updated>2026-03-08T00:00:00-05:00</updated>
+    <updated>2026-12-17T00:00:00-05:00</updated>
     <id>https://opcodesolutions.com/tech/apache-reverse-proxy-with-secure-tls-websocket-wss</id>
     <author>
       <name>OpCode Solutions</name>
     </author>
-    <summary type="html"><![CDATA[Configuring Apache reverse proxy with WebSocket can be tricky. It is even trickier if the WebSocket is secured with TLS (wss://). Here is how to do it.]]></summary>
+    <summary type="html"><![CDATA[Configure an Apache reverse proxy for a secure TLS WebSocket (wss://): the modules to enable, the RewriteRule for the WebSocket and ProxyPass for HTTPS.]]></summary>
   </entry>
   <entry>
     <title type="html">Debian -bash: envsubst: command not found</title>
@@ -52,18 +63,18 @@
     <author>
       <name>OpCode Solutions</name>
     </author>
-    <summary type="html"><![CDATA[envsubst is missing on minimal Debian installs: install it with the gettext-base package.]]></summary>
+    <summary type="html"><![CDATA[Fix "-bash: envsubst: command not found" on Debian and Ubuntu: install gettext-base, in a Dockerfile too, then fill config templates with envsubst without the common pitfalls.]]></summary>
   </entry>
   <entry>
     <title type="html">Script to automate VM creation on Proxmox VE</title>
     <link href="https://opcodesolutions.com/tech/script-to-automate-vm-creation-on-proxmox-ve/" rel="alternate" type="text/html" title="Script to automate VM creation on Proxmox VE"/>
     <published>2022-12-02T00:00:00-05:00</published>
-    <updated>2026-03-08T00:00:00-05:00</updated>
+    <updated>2026-12-17T00:00:00-05:00</updated>
     <id>https://opcodesolutions.com/tech/script-to-automate-vm-creation-on-proxmox-ve</id>
     <author>
       <name>OpCode Solutions</name>
     </author>
-    <summary type="html"><![CDATA[This script will create a VM on Proxmox VE without requiring any user interation. Upon completion, you’ll be able to ssh to the VM with your ssh key, just like you’d do with a VM hosted on a major cloud provider like AWS.]]></summary>
+    <summary type="html"><![CDATA[Create a VM on Proxmox VE with one script: a Debian cloud image, qm commands and cloud-init for the user and SSH key, no installer, ready for SSH.]]></summary>
   </entry>
   <entry>
     <title type="html">Debian -bash: netstat: command not found</title>
@@ -74,18 +85,18 @@
     <author>
       <name>OpCode Solutions</name>
     </author>
-    <summary type="html"><![CDATA[netstat is not installed by default on recent Debian versions: install it with the net-tools package.]]></summary>
+    <summary type="html"><![CDATA[Fix "-bash: netstat: command not found" on Debian and Ubuntu: install net-tools, or use ss and ip, already installed, with the equivalent of each netstat command.]]></summary>
   </entry>
   <entry>
     <title type="html">Increase disk size of Debian cloud image</title>
     <link href="https://opcodesolutions.com/tech/increase-disk-size-of-debian-cloud-image/" rel="alternate" type="text/html" title="Increase disk size of Debian cloud image"/>
     <published>2022-12-01T00:00:00-05:00</published>
-    <updated>2026-03-08T00:00:00-05:00</updated>
+    <updated>2026-12-17T00:00:00-05:00</updated>
     <id>https://opcodesolutions.com/tech/increase-disk-size-of-debian-cloud-image</id>
     <author>
       <name>OpCode Solutions</name>
     </author>
-    <summary type="html"><![CDATA[Generic Debian cloud images come with small disk size by default: 2GB. We can resize/increase the disk storage after the VM is created, but this is not convenient because we’d have to do this for each VM we create.]]></summary>
+    <summary type="html"><![CDATA[Debian cloud images come with a 2 GB disk: grow the image to 32 GB once with qemu-img, parted and resize2fs, so every VM starts with enough space.]]></summary>
   </entry>
   <entry>
     <title type="html">How to Migrate 3 MySQL Databases to Amazon RDS in 5 Minutes</title>
@@ -113,12 +124,12 @@
     <title type="html">HTTPS Wildcard Subdomain: DNS + Apache + Tomcat Config</title>
     <link href="https://opcodesolutions.com/tech/https-wildcard-subdomain-dns-apache-tomcat-config/" rel="alternate" type="text/html" title="HTTPS Wildcard Subdomain: DNS + Apache + Tomcat Config"/>
     <published>2014-11-19T00:00:00-05:00</published>
-    <updated>2026-03-08T00:00:00-05:00</updated>
+    <updated>2026-12-17T00:00:00-05:00</updated>
     <id>https://opcodesolutions.com/tech/https-wildcard-subdomain-dns-apache-tomcat-config</id>
     <author>
       <name>OpCode Solutions</name>
     </author>
-    <summary type="html"><![CDATA[I recently had to configure HTTPS on a wildcard subdomain with Apache HTTP server as reverse proxy to a Tomcat backend. I had few more requirements:]]></summary>
+    <summary type="html"><![CDATA[HTTPS on a wildcard subdomain: a wildcard DNS entry, Apache redirecting to HTTPS and proxying to Tomcat, and the subdomain in X-Forwarded-Host.]]></summary>
   </entry>
   <entry>
     <title type="html">Ubuntu Apache Reverse Proxy Rewrite HTML Links</title>
@@ -146,12 +157,12 @@
     <title type="html">How to fix java.lang.OutOfMemoryError: Java heap space</title>
     <link href="https://opcodesolutions.com/tech/solve-java-lang-outofmemoryerror-java-heap-space/" rel="alternate" type="text/html" title="How to fix java.lang.OutOfMemoryError: Java heap space"/>
     <published>2014-11-04T00:00:00-05:00</published>
-    <updated>2026-03-08T00:00:00-05:00</updated>
+    <updated>2026-12-17T00:00:00-05:00</updated>
     <id>https://opcodesolutions.com/tech/solve-java-lang-outofmemoryerror-java-heap-space</id>
     <author>
       <name>OpCode Solutions</name>
     </author>
-    <summary type="html"><![CDATA[If you get an OutOfMemoryError with the message “Java heap space” (not to be confused with message “PermGen space”), it simply means the JVM ran out of memory. When it occurs, you basically have 2 options:]]></summary>
+    <summary type="html"><![CDATA[Fix java.lang.OutOfMemoryError: Java heap space: give the JVM more memory with -Xmx, or find the memory leak with a heap dump in VisualVM.]]></summary>
   </entry>
   <entry>
     <title type="html">How to fix java.lang.OutOfMemoryError: PermGen space</title>

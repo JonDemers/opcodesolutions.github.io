@@ -4,13 +4,13 @@
   <meta charset="utf-8" />
   <script src="https://api.opcodesolutions.com/opcode.js" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="envsubst is missing on minimal Debian installs: install it with the gettext-base package." />
+  <meta name="description" content="Fix &quot;-bash: envsubst: command not found&quot; on Debian and Ubuntu: install gettext-base, in a Dockerfile too, then fill config templates with envsubst without the common pitfalls." />
   <meta name="author" content="OpCode Solutions" />
   <title>Debian -bash: envsubst: command not found | OpCode Solutions</title>
   <link rel="canonical" href="https://opcodesolutions.com/tech/debian-bash-envsubst-command-not-found/" />
   <meta property="og:title" content="Debian -bash: envsubst: command not found" />
   <meta property="og:locale" content="en_CA" />
-  <meta property="og:description" content="envsubst is missing on minimal Debian installs: install it with the gettext-base package." />
+  <meta property="og:description" content="Fix &quot;-bash: envsubst: command not found&quot; on Debian and Ubuntu: install gettext-base, in a Dockerfile too, then fill config templates with envsubst without the common pitfalls." />
   <meta property="og:site_name" content="OpCode Solutions" />
   <meta property="og:type" content="website" />
 
@@ -59,9 +59,10 @@
           </ul>
         </li><li class="nav-item dropdown">
           <a href="#" class="nav-link dropdown-toggle " data-bs-toggle="dropdown" role="button"
-            aria-expanded="false">SaaS</a>
+            aria-expanded="false">Products</a>
           <ul class="dropdown-menu"><li><a class="dropdown-item" href="/en/saas/file-transfer/secure-file-sharing-solution/">Secure File Sharing Solution</a></li>
             
+            <li><a class="dropdown-item" href="https://opcodevideo.com/">Motion Graphics Videos</a></li>
           </ul>
         </li><li class="nav-item"><a class="nav-link" href="/tech/">Tech Blog</a></li>
         <li class="nav-item"><a class="nav-link" href="/en/contact/">Contact</a></li>
@@ -88,10 +89,86 @@
   </header>
 
   <div class="post-content e-content" itemprop="articleBody">
-    <h2 id="solution">Solution</h2>
+    <p><code class="language-plaintext highlighter-rouge">envsubst</code> replaces environment variables such as <code class="language-plaintext highlighter-rouge">$VM_NAME</code> or <code class="language-plaintext highlighter-rouge">${VM_NAME}</code> in a text file. It’s the simplest way to turn a configuration template into a real configuration file. On a fresh Debian server or in a Debian Docker image, it often fails like this:</p>
 
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">sudo </span>apt <span class="nb">install </span>gettext-base
+<div class="language-console highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gp">$</span><span class="w"> </span>envsubst &lt; template.conf
+<span class="go">-bash: envsubst: command not found
+</span></code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">envsubst</code> is part of GNU gettext, packaged in Debian as <code class="language-plaintext highlighter-rouge">gettext-base</code>. Minimal installs and Docker images such as <code class="language-plaintext highlighter-rouge">debian:trixie</code> don’t include it.</p>
+
+<h2 id="step-1-install-gettext-base">Step 1. Install gettext-base</h2>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">sudo </span>apt update
+<span class="nb">sudo </span>apt <span class="nb">install </span>gettext-base
 </code></pre></div></div>
+
+<p>The package has the same name on Ubuntu. Check that the command works:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>envsubst <span class="nt">--version</span>
+</code></pre></div></div>
+
+<h3 id="in-a-dockerfile">In a Dockerfile</h3>
+
+<p>Add the package to the image:</p>
+
+<div class="language-dockerfile highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">FROM</span><span class="s"> debian:trixie</span>
+
+<span class="k">RUN </span>apt-get update <span class="o">&amp;&amp;</span> <span class="se">\
+</span>    apt-get <span class="nb">install</span> <span class="nt">-y</span> <span class="nt">--no-install-recommends</span> gettext-base <span class="o">&amp;&amp;</span> <span class="se">\
+</span>    <span class="nb">rm</span> <span class="nt">-rf</span> /var/lib/apt/lists/<span class="k">*</span>
+</code></pre></div></div>
+
+<h2 id="step-2-fill-a-template-with-envsubst">Step 2. Fill a template with envsubst</h2>
+
+<p>Take this template, <code class="language-plaintext highlighter-rouge">user-data.yaml</code>, from <a href="/tech/replacing-proxmox-ve-with-kvm-debian-13-vms-in-one-script-with-virsh-and-cloud-init/">Replacing Proxmox VE with KVM</a>:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">#cloud-config</span>
+<span class="na">hostname</span><span class="pi">:</span> <span class="s">${VM_NAME}</span>
+</code></pre></div></div>
+
+<p>Export the variable, then generate the file:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">export </span><span class="nv">VM_NAME</span><span class="o">=</span>vm1
+envsubst &lt; user-data.yaml <span class="o">&gt;</span> vm1-user-data.yaml
+</code></pre></div></div>
+
+<p>The result, <code class="language-plaintext highlighter-rouge">vm1-user-data.yaml</code>:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">#cloud-config</span>
+<span class="na">hostname</span><span class="pi">:</span> <span class="s">vm1</span>
+</code></pre></div></div>
+
+<h2 id="common-pitfalls">Common pitfalls</h2>
+
+<p><strong>The variable isn’t exported.</strong> <code class="language-plaintext highlighter-rouge">envsubst</code> reads environment variables, not shell variables. <code class="language-plaintext highlighter-rouge">VM_NAME=vm1</code> on its own line isn’t enough: use <code class="language-plaintext highlighter-rouge">export</code>, or set the variable for this one command:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">VM_NAME</span><span class="o">=</span>vm1 envsubst &lt; user-data.yaml <span class="o">&gt;</span> vm1-user-data.yaml
+</code></pre></div></div>
+
+<p><strong>Unknown variables become empty, without any error.</strong> A typo such as <code class="language-plaintext highlighter-rouge">${VM_NAMEE}</code> silently produces an empty value. Check the variables a template uses with:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>envsubst <span class="nt">--variables</span> <span class="s2">"</span><span class="si">$(</span><span class="nb">cat </span>user-data.yaml<span class="si">)</span><span class="s2">"</span>
+</code></pre></div></div>
+
+<p><strong>Every <code class="language-plaintext highlighter-rouge">$</code> in the file gets replaced.</strong> Configuration files for nginx (<code class="language-plaintext highlighter-rouge">$host</code>) or shell scripts contain <code class="language-plaintext highlighter-rouge">$</code> that must stay as they are. Give <code class="language-plaintext highlighter-rouge">envsubst</code> the list of variables to replace, in single quotes so the shell doesn’t expand them:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>envsubst <span class="s1">'$VM_NAME $DOMAIN'</span> &lt; nginx.conf.template <span class="o">&gt;</span> nginx.conf
+</code></pre></div></div>
+
+<p><strong>The output file is the input file.</strong> <code class="language-plaintext highlighter-rouge">envsubst &lt; app.conf &gt; app.conf</code> leaves an empty file: the shell empties <code class="language-plaintext highlighter-rouge">app.conf</code> before <code class="language-plaintext highlighter-rouge">envsubst</code> reads it. Always write to another file.</p>
+
+<h2 id="find-the-package-of-any-missing-command">Find the package of any missing command</h2>
+
+<p>The same method works for any “command not found” on Debian: <code class="language-plaintext highlighter-rouge">apt-file</code> searches every package for a file name.</p>
+
+<div class="language-console highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gp">$</span><span class="w"> </span><span class="nb">sudo </span>apt <span class="nb">install </span>apt-file
+<span class="gp">$</span><span class="w"> </span><span class="nb">sudo </span>apt-file update
+<span class="gp">$</span><span class="w"> </span>apt-file search bin/envsubst
+<span class="go">gettext-base: /usr/bin/envsubst
+</span></code></pre></div></div>
+
+<p>For another example, see <a href="/tech/debian-bash-netstat-command-not-found/">Debian -bash: netstat: command not found</a>.</p>
 
 <p><em>Author: <a href="https://jonathandemers.ca/" title="Jonathan Demers">Jonathan Demers</a>. See on <a href="https://www.linkedin.com/in/jonathan-demers-tech/" title="Jonathan Demers on LinkedIn">LinkedIn</a>.</em></p>
 

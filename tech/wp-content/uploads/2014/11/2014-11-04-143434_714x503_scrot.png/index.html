@@ -4,13 +4,13 @@
   <meta charset="utf-8" />
   <script src="https://api.opcodesolutions.com/opcode.js" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="If you get an OutOfMemoryError with the message “Java heap space” (not to be confused with message “PermGen space”), it simply means the JVM ran out of memory. When it..." />
+  <meta name="description" content="Fix java.lang.OutOfMemoryError: Java heap space: give the JVM more memory with -Xmx, or find the memory leak with a heap dump in VisualVM." />
   <meta name="author" content="OpCode Solutions" />
   <title>How to fix java.lang.OutOfMemoryError: Java heap space | OpCode Solutions</title>
   <link rel="canonical" href="https://opcodesolutions.com/tech/solve-java-lang-outofmemoryerror-java-heap-space/" />
   <meta property="og:title" content="How to fix java.lang.OutOfMemoryError: Java heap space" />
   <meta property="og:locale" content="en_CA" />
-  <meta property="og:description" content="If you get an OutOfMemoryError with the message “Java heap space” (not to be confused with message “PermGen space”), it simply means the JVM ran out of memory. When it..." />
+  <meta property="og:description" content="Fix java.lang.OutOfMemoryError: Java heap space: give the JVM more memory with -Xmx, or find the memory leak with a heap dump in VisualVM." />
   <meta property="og:site_name" content="OpCode Solutions" />
   <meta property="og:type" content="website" />
 
@@ -59,9 +59,10 @@
           </ul>
         </li><li class="nav-item dropdown">
           <a href="#" class="nav-link dropdown-toggle " data-bs-toggle="dropdown" role="button"
-            aria-expanded="false">SaaS</a>
+            aria-expanded="false">Products</a>
           <ul class="dropdown-menu"><li><a class="dropdown-item" href="/en/saas/file-transfer/secure-file-sharing-solution/">Secure File Sharing Solution</a></li>
             
+            <li><a class="dropdown-item" href="https://opcodevideo.com/">Motion Graphics Videos</a></li>
           </ul>
         </li><li class="nav-item"><a class="nav-link" href="/tech/">Tech Blog</a></li>
         <li class="nav-item"><a class="nav-link" href="/en/contact/">Contact</a></li>
@@ -82,13 +83,36 @@
     <h1 class="post-title p-name" itemprop="name headline">How to fix java.lang.OutOfMemoryError: Java heap space</h1>
     <p class="post-meta"><time class="dt-published" datetime="2014-11-04T00:00:00-05:00" itemprop="datePublished">
         Nov 4, 2014
-      </time>~<time class="dt-modified" datetime="2026-03-08T00:00:00-05:00" itemprop="dateModified">
-          Mar 8, 2026
+      </time>~<time class="dt-modified" datetime="2026-12-17T00:00:00-05:00" itemprop="dateModified">
+          Dec 17, 2026
         </time></p>
   </header>
 
   <div class="post-content e-content" itemprop="articleBody">
-    <p>If you get an <code class="language-plaintext highlighter-rouge">OutOfMemoryError</code> with the message <strong>“Java heap space”</strong> (not to be confused with message “<a href="/tech/java-lang-outofmemoryerror-permgen-space/">PermGen space</a>”), it simply means the JVM ran out of memory. When it occurs, you basically have 2 options:</p>
+    <svg viewBox="18 0 484 240" role="img" aria-labelledby="heap-diagram-title" style="width:100%;height:auto;margin-bottom:1rem;font-family:inherit">
+  <title id="heap-diagram-title">An OutOfMemoryError: Java heap space has 2 causes: a heap too small, fixed with -Xmx, or a memory leak, found with a heap dump in VisualVM.</title>
+  <defs>
+    <marker id="heap-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0052a3" /></marker>
+  </defs>
+  <g font-size="15" fill="#172033" text-anchor="middle">
+    <rect x="20" y="5" width="480" height="62" rx="8" fill="#fdecec" stroke="#c0392b" stroke-width="2" />
+    <text x="260" y="31" font-size="17" font-weight="700">OutOfMemoryError: Java heap space</text>
+    <text x="260" y="54">the JVM ran out of heap memory</text>
+    <line x1="132" y1="67" x2="132" y2="101" stroke="#0052a3" stroke-width="2" marker-end="url(#heap-arrow)" />
+    <line x1="387" y1="67" x2="387" y2="101" stroke="#0052a3" stroke-width="2" marker-end="url(#heap-arrow)" />
+    <rect x="20" y="105" width="225" height="130" rx="8" fill="#eef5ff" stroke="#0052a3" stroke-width="2" />
+    <text x="132" y="133" font-size="17" font-weight="700">Heap too small</text>
+    <text x="132" y="160">Give the JVM more memory</text>
+    <text x="132" y="190" font-family="monospace" font-size="14">java -Xmx4096m</text>
+    <rect x="275" y="105" width="225" height="130" rx="8" fill="#e5f4dc" stroke="#47b41b" stroke-width="2" />
+    <text x="387" y="133" font-size="17" font-weight="700">Memory leak</text>
+    <text x="387" y="160">Dump the heap on the error</text>
+    <text x="387" y="186" font-family="monospace" font-size="13">HeapDumpOnOutOfMemoryError</text>
+    <text x="387" y="214">Find the cause in VisualVM</text>
+  </g>
+</svg>
+
+<p>If you get an <code class="language-plaintext highlighter-rouge">OutOfMemoryError</code> with the message <strong>“Java heap space”</strong> (not to be confused with message “<a href="/tech/java-lang-outofmemoryerror-permgen-space/">PermGen space</a>”), it simply means the JVM ran out of memory. When it occurs, you basically have 2 options:</p>
 
 <h2 id="solution-1-allow-the-jvm-to-use-more-memory">Solution 1. Allow the JVM to use more memory</h2>
 

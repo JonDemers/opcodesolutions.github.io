@@ -4,13 +4,13 @@
   <meta charset="utf-8" />
   <script src="https://api.opcodesolutions.com/opcode.js" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="I recently had to configure HTTPS on a wildcard subdomain with Apache HTTP server as reverse proxy to a Tomcat backend. I had few more requirements:" />
+  <meta name="description" content="HTTPS on a wildcard subdomain: a wildcard DNS entry, Apache redirecting to HTTPS and proxying to Tomcat, and the subdomain in X-Forwarded-Host." />
   <meta name="author" content="OpCode Solutions" />
   <title>HTTPS Wildcard Subdomain: DNS + Apache + Tomcat Config | OpCode Solutions</title>
   <link rel="canonical" href="https://opcodesolutions.com/tech/https-wildcard-subdomain-dns-apache-tomcat-config/" />
   <meta property="og:title" content="HTTPS Wildcard Subdomain: DNS + Apache + Tomcat Config" />
   <meta property="og:locale" content="en_CA" />
-  <meta property="og:description" content="I recently had to configure HTTPS on a wildcard subdomain with Apache HTTP server as reverse proxy to a Tomcat backend. I had few more requirements:" />
+  <meta property="og:description" content="HTTPS on a wildcard subdomain: a wildcard DNS entry, Apache redirecting to HTTPS and proxying to Tomcat, and the subdomain in X-Forwarded-Host." />
   <meta property="og:site_name" content="OpCode Solutions" />
   <meta property="og:type" content="website" />
 
@@ -59,9 +59,10 @@
           </ul>
         </li><li class="nav-item dropdown">
           <a href="#" class="nav-link dropdown-toggle " data-bs-toggle="dropdown" role="button"
-            aria-expanded="false">SaaS</a>
+            aria-expanded="false">Products</a>
           <ul class="dropdown-menu"><li><a class="dropdown-item" href="/en/saas/file-transfer/secure-file-sharing-solution/">Secure File Sharing Solution</a></li>
             
+            <li><a class="dropdown-item" href="https://opcodevideo.com/">Motion Graphics Videos</a></li>
           </ul>
         </li><li class="nav-item"><a class="nav-link" href="/tech/">Tech Blog</a></li>
         <li class="nav-item"><a class="nav-link" href="/en/contact/">Contact</a></li>
@@ -82,13 +83,48 @@
     <h1 class="post-title p-name" itemprop="name headline">HTTPS Wildcard Subdomain: DNS + Apache + Tomcat Config</h1>
     <p class="post-meta"><time class="dt-published" datetime="2014-11-19T00:00:00-05:00" itemprop="datePublished">
         Nov 19, 2014
-      </time>~<time class="dt-modified" datetime="2026-03-08T00:00:00-05:00" itemprop="dateModified">
-          Mar 8, 2026
+      </time>~<time class="dt-modified" datetime="2026-12-17T00:00:00-05:00" itemprop="dateModified">
+          Dec 17, 2026
         </time></p>
   </header>
 
   <div class="post-content e-content" itemprop="articleBody">
-    <p>I recently had to configure HTTPS on a wildcard subdomain with Apache HTTP server as reverse proxy to a Tomcat backend. I had few more requirements:</p>
+    <svg viewBox="18 0 484 330" role="img" aria-labelledby="wildcard-diagram-title" style="width:100%;height:auto;margin-bottom:1rem;font-family:inherit">
+  <title id="wildcard-diagram-title">A wildcard DNS entry sends every subdomain to one Apache server. Apache redirects port 80 to HTTPS, terminates TLS with a wildcard certificate, serves the PHP wiki on /wiki and proxies the rest to Tomcat, which reads the subdomain in X-Forwarded-Host.</title>
+  <defs>
+    <marker id="wildcard-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0052a3" /></marker>
+  </defs>
+  <g font-size="15" fill="#172033" text-anchor="middle">
+    <rect x="20" y="5" width="480" height="62" rx="8" fill="#eef5ff" stroke="#0052a3" stroke-width="2" />
+    <text x="260" y="31" font-size="17" font-weight="700">DNS: *.example.com → server IP</text>
+    <text x="260" y="54">every subdomain reaches the same server</text>
+    <line x1="260" y1="67" x2="260" y2="96" stroke="#0052a3" stroke-width="2" marker-end="url(#wildcard-arrow)" />
+    <rect x="20" y="100" width="480" height="112" rx="10" fill="#f6f7f9" stroke="#172033" stroke-width="2" />
+    <text x="260" y="126" font-size="17" font-weight="700">Apache</text>
+    <g font-size="14">
+      <rect x="35" y="138" width="215" height="62" rx="6" fill="#fff" stroke="#adb5bd" />
+      <text x="142" y="158" font-weight="700">Port 80</text>
+      <text x="142" y="176">redirect to https://</text>
+      <text x="142" y="193">same subdomain</text>
+      <rect x="270" y="138" width="215" height="62" rx="6" fill="#fff" stroke="#adb5bd" />
+      <text x="377" y="158" font-weight="700">Port 443</text>
+      <text x="377" y="176">TLS with a wildcard</text>
+      <text x="377" y="193">certificate *.example.com</text>
+    </g>
+    <line x1="132" y1="212" x2="132" y2="241" stroke="#0052a3" stroke-width="2" marker-end="url(#wildcard-arrow)" />
+    <line x1="387" y1="212" x2="387" y2="241" stroke="#0052a3" stroke-width="2" marker-end="url(#wildcard-arrow)" />
+    <rect x="20" y="245" width="225" height="80" rx="8" fill="#e5f4dc" stroke="#47b41b" stroke-width="2" />
+    <text x="132" y="272" font-size="17" font-weight="700">/wiki</text>
+    <text x="132" y="296">PHP wiki, served</text>
+    <text x="132" y="314">by Apache</text>
+    <rect x="275" y="245" width="225" height="80" rx="8" fill="#e5f4dc" stroke="#47b41b" stroke-width="2" />
+    <text x="387" y="272" font-size="17" font-weight="700">Everything else</text>
+    <text x="387" y="296">Tomcat on port 9090</text>
+    <text x="387" y="314" font-size="13">subdomain in X-Forwarded-Host</text>
+  </g>
+</svg>
+
+<p>I recently had to configure HTTPS on a wildcard subdomain with Apache HTTP server as reverse proxy to a Tomcat backend. I had few more requirements:</p>
 
 <ol>
   <li>Redirect all <strong>http</strong> traffic to <strong>https</strong> and preserve the subdomain (hostname). For instance:

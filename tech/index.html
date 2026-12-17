@@ -59,9 +59,10 @@
           </ul>
         </li><li class="nav-item dropdown">
           <a href="#" class="nav-link dropdown-toggle " data-bs-toggle="dropdown" role="button"
-            aria-expanded="false">SaaS</a>
+            aria-expanded="false">Products</a>
           <ul class="dropdown-menu"><li><a class="dropdown-item" href="/en/saas/file-transfer/secure-file-sharing-solution/">Secure File Sharing Solution</a></li>
             
+            <li><a class="dropdown-item" href="https://opcodevideo.com/">Motion Graphics Videos</a></li>
           </ul>
         </li><li class="nav-item"><a class="nav-link active" href="/tech/">Tech Blog</a></li>
         <li class="nav-item"><a class="nav-link" href="/en/contact/">Contact</a></li>
@@ -82,6 +83,10 @@
 
   <ul class="post-list"><li>
         <span class="post-meta">Dec 17, 2026</span>
+        <h3><a class="post-link" href="/tech/replacing-proxmox-ve-with-kvm-debian-13-vms-in-one-script-with-virsh-and-cloud-init/">Replacing Proxmox VE with KVM: Debian 13 VMs in one script with virsh and cloud-init</a></h3>
+        <p>Replace Proxmox VE with plain Debian 13, KVM and libvirt: the hypervisor and every VM defined as code in git, rebuilt with one command, data disks preserved.</p>
+      </li><li>
+        <span class="post-meta">Dec 17, 2026</span>
         <h3><a class="post-link" href="/tech/10-things-every-it-professional-should-know-about-quantum-computing/">10 things every IT professional should know about quantum computing</a></h3>
         <p>What a quantum computer can break, when, and how to prepare: RSA, elliptic curves, post-quantum cryptography, and what to replace in servers, certificates, SSH and VPNs.</p>
       </li><li>
@@ -91,23 +96,23 @@
       </li><li>
         <span class="post-meta">Dec 13, 2022</span>
         <h3><a class="post-link" href="/tech/apache-reverse-proxy-with-secure-tls-websocket-wss/">Apache Reverse Proxy with Secure TLS WebSocket (wss://)</a></h3>
-        <p>Configuring Apache reverse proxy with WebSocket can be tricky. It is even trickier if the WebSocket is secured with TLS (wss://). Here is how to do it.</p>
+        <p>Configure an Apache reverse proxy for a secure TLS WebSocket (wss://): the modules to enable, the RewriteRule for the WebSocket and ProxyPass for HTTPS.</p>
       </li><li>
         <span class="post-meta">Dec 4, 2022</span>
         <h3><a class="post-link" href="/tech/debian-bash-envsubst-command-not-found/">Debian -bash: envsubst: command not found</a></h3>
-        <p>envsubst is missing on minimal Debian installs: install it with the gettext-base package.</p>
+        <p>Fix "-bash: envsubst: command not found" on Debian and Ubuntu: install gettext-base, in a Dockerfile too, then fill config templates with envsubst without the common pitfalls.</p>
       </li><li>
         <span class="post-meta">Dec 2, 2022</span>
         <h3><a class="post-link" href="/tech/script-to-automate-vm-creation-on-proxmox-ve/">Script to automate VM creation on Proxmox VE</a></h3>
-        <p>This script will create a VM on Proxmox VE without requiring any user interation. Upon completion, you’ll be able to ssh to the VM with your ssh key, just like...</p>
+        <p>Create a VM on Proxmox VE with one script: a Debian cloud image, qm commands and cloud-init for the user and SSH key, no installer, ready for SSH.</p>
       </li><li>
         <span class="post-meta">Dec 1, 2022</span>
         <h3><a class="post-link" href="/tech/increase-disk-size-of-debian-cloud-image/">Increase disk size of Debian cloud image</a></h3>
-        <p>Generic Debian cloud images come with small disk size by default: 2GB. We can resize/increase the disk storage after the VM is created, but this is not convenient because we’d...</p>
+        <p>Debian cloud images come with a 2 GB disk: grow the image to 32 GB once with qemu-img, parted and resize2fs, so every VM starts with enough space.</p>
       </li><li>
         <span class="post-meta">Dec 1, 2022</span>
         <h3><a class="post-link" href="/tech/debian-bash-netstat-command-not-found/">Debian -bash: netstat: command not found</a></h3>
-        <p>netstat is not installed by default on recent Debian versions: install it with the net-tools package.</p>
+        <p>Fix "-bash: netstat: command not found" on Debian and Ubuntu: install net-tools, or use ss and ip, already installed, with the equivalent of each netstat command.</p>
       </li><li>
         <span class="post-meta">Dec 23, 2014</span>
         <h3><a class="post-link" href="/tech/how-to-migrate-3-mysql-databases-to-amazon-rds-in-5-minutes/">How to Migrate 3 MySQL Databases to Amazon RDS in 5 Minutes</a></h3>
@@ -119,7 +124,7 @@
       </li><li>
         <span class="post-meta">Nov 19, 2014</span>
         <h3><a class="post-link" href="/tech/https-wildcard-subdomain-dns-apache-tomcat-config/">HTTPS Wildcard Subdomain: DNS + Apache + Tomcat Config</a></h3>
-        <p>I recently had to configure HTTPS on a wildcard subdomain with Apache HTTP server as reverse proxy to a Tomcat backend. I had few more requirements:</p>
+        <p>HTTPS on a wildcard subdomain: a wildcard DNS entry, Apache redirecting to HTTPS and proxying to Tomcat, and the subdomain in X-Forwarded-Host.</p>
       </li><li>
         <span class="post-meta">Nov 7, 2014</span>
         <h3><a class="post-link" href="/tech/ubuntu-apache-reverse-proxy-rewrite-html-links/">Ubuntu Apache Reverse Proxy Rewrite HTML Links</a></h3>
@@ -127,7 +132,7 @@
       </li><li>
         <span class="post-meta">Nov 4, 2014</span>
         <h3><a class="post-link" href="/tech/solve-java-lang-outofmemoryerror-java-heap-space/">How to fix java.lang.OutOfMemoryError: Java heap space</a></h3>
-        <p>If you get an OutOfMemoryError with the message “Java heap space” (not to be confused with message “PermGen space”), it simply means the JVM ran out of memory. When it...</p>
+        <p>Fix java.lang.OutOfMemoryError: Java heap space: give the JVM more memory with -Xmx, or find the memory leak with a heap dump in VisualVM.</p>
       </li><li>
         <span class="post-meta">Nov 4, 2014</span>
         <h3><a class="post-link" href="/tech/programmatically-configure-hibernate-jpa-with-dbcp/">Programmatically Configure Hibernate (JPA) with DBCP</a></h3>
