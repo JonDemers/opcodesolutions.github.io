@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <script src="https://api.opcodesolutions.com/opcode.js" defer></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Run an AWS EC2 instance without a public IPv4 address to cut costs. Cloudflare serves IPv4 visitors, and DNS64/NAT64 reaches IPv4-only services. With CloudFormation." />
+  <meta name="author" content="OpCode Solutions" />
+  <title>AWS EC2 without a public IPv4 address: still reachable over IPv4 through Cloudflare | OpCode Solutions</title>
+  <link rel="canonical" href="https://opcodesolutions.com/tech/aws-ec2-without-a-public-ipv4-address-still-reachable-over-ipv4-through-cloudflare/" />
+  <meta property="og:title" content="AWS EC2 without a public IPv4 address: still reachable over IPv4 through Cloudflare" />
+  <meta property="og:locale" content="en_CA" />
+  <meta property="og:description" content="Run an AWS EC2 instance without a public IPv4 address to cut costs. Cloudflare serves IPv4 visitors, and DNS64/NAT64 reaches IPv4-only services. With CloudFormation." />
+  <meta property="og:site_name" content="OpCode Solutions" />
+  <meta property="og:type" content="website" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+    integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..700&display=swap">
+  <link rel="stylesheet" href="/style.css" />
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
+  <meta name="msapplication-TileColor" content="#2b5797">
+  <meta name="theme-color" content="#ffffff">
+  <link type="application/atom+xml" rel="alternate" href="https://opcodesolutions.com/feed.xml" title="OpCode Solutions" />
+  <script>
+    function writeMailtoLink(encoded) {
+      var mailto = atob(atob(atob(encoded)));
+      document.write('<a href="mailto:' + mailto + '" target="_blank">' + mailto + '</a>');
+    }
+  </script>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-md navbar-dark bg-dark fixed-top">
+  <div class="container">
+    <a title="OpCode Solutions" class="navbar-brand" href="/en/">
+      <img alt="OpCode" width="20" height="20" src="/logo.svg" /> OpCode
+    </a>
+    <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
+      aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="navbar-collapse collapse">
+      <ul class="navbar-nav me-auto"><li class="nav-item dropdown">
+          <a href="#" class="nav-link dropdown-toggle " data-bs-toggle="dropdown" role="button"
+            aria-expanded="false">Development</a>
+          <ul class="dropdown-menu"><li><a class="dropdown-item" href="/en/solutions/">Solutions</a></li>
+            <li><a class="dropdown-item" href="/en/demo/">Demo</a></li>
+            <li><a class="dropdown-item" href="/en/pricing/">Pricing</a></li>
+            <li><a class="dropdown-item" href="/en/hosting/">Hosting</a></li>
+            
+          </ul>
+        </li><li class="nav-item dropdown">
+          <a href="#" class="nav-link dropdown-toggle " data-bs-toggle="dropdown" role="button"
+            aria-expanded="false">Products</a>
+          <ul class="dropdown-menu"><li><a class="dropdown-item" href="/en/saas/file-transfer/secure-file-sharing-solution/">Secure File Sharing Solution</a></li>
+            
+            <li><a class="dropdown-item" href="https://opcodevideo.com/">Motion Graphics Videos</a></li>
+          </ul>
+        </li><li class="nav-item"><a class="nav-link" href="/tech/">Tech Blog</a></li>
+        <li class="nav-item"><a class="nav-link" href="/en/contact/">Contact</a></li>
+        
+      </ul>
+      <ul class="navbar-nav align-items-md-center">
+        <li class="nav-item"><a class="nav-link" href="/fr/" hreflang="fr" lang="fr">Français</a></li>
+        <li class="nav-item ms-md-3"><a class="btn btn-primary" href="https://clients.opcodesolutions.com/" role="button"
+            target="_blank"><b>Client Login</b></a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<div class="container">
+<article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">AWS EC2 without a public IPv4 address: still reachable over IPv4 through Cloudflare</h1>
+    <p class="post-meta"><time class="dt-published" datetime="2026-12-21T00:00:00-05:00" itemprop="datePublished">
+        Dec 21, 2026
+      </time></p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <svg viewBox="0 0 520 590" role="img" aria-labelledby="ipv6-diagram-title" style="display:block;width:100%;max-width:640px;height:auto;margin:0 auto 1rem;font-family:inherit">
+  <title id="ipv6-diagram-title">IPv4 and IPv6 visitors reach Cloudflare, which connects to the EC2 instance over IPv6. The instance reaches IPv6 services directly, and IPv4-only services through DNS64 and NAT64.</title>
+  <defs>
+    <marker id="ipv6-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0052a3" /></marker>
+    <marker id="ipv4-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c" /></marker>
+  </defs>
+  <g font-size="15" fill="#172033" text-anchor="middle">
+    <rect x="5" y="5" width="240" height="44" rx="8" fill="#fff4ed" stroke="#c2410c" stroke-width="2" />
+    <text x="125" y="33" font-size="17" font-weight="700">IPv4 visitors</text>
+    <rect x="275" y="5" width="240" height="44" rx="8" fill="#eef5ff" stroke="#0052a3" stroke-width="2" />
+    <text x="395" y="33" font-size="17" font-weight="700">IPv6 visitors</text>
+    <line x1="125" y1="50" x2="125" y2="97" stroke="#c2410c" stroke-width="2" marker-end="url(#ipv4-arrow)" />
+    <text x="135" y="78" text-anchor="start">IPv4</text>
+    <line x1="395" y1="50" x2="395" y2="97" stroke="#0052a3" stroke-width="2" marker-end="url(#ipv6-arrow)" />
+    <text x="405" y="78" text-anchor="start">IPv6</text>
+    <rect x="5" y="100" width="510" height="64" rx="8" fill="#f6f7f9" stroke="#172033" stroke-width="2" />
+    <text x="260" y="127" font-size="17" font-weight="700">Cloudflare: HTTP proxy</text>
+    <text x="260" y="150">answers visitors on both IPv4 and IPv6</text>
+    <line x1="260" y1="165" x2="260" y2="255" stroke="#0052a3" stroke-width="2" marker-end="url(#ipv6-arrow)" />
+    <text x="270" y="194" text-anchor="start">IPv6 (HTTPS)</text>
+    <rect x="5" y="212" width="510" height="130" rx="10" fill="none" stroke="#172033" stroke-width="2" stroke-dasharray="6 4" />
+    <text x="20" y="237" text-anchor="start" font-weight="700">AWS VPC</text>
+    <rect x="110" y="258" width="300" height="68" rx="8" fill="#e5f4dc" stroke="#47b41b" stroke-width="2" />
+    <text x="260" y="286" font-size="17" font-weight="700">EC2 instance: your application</text>
+    <text x="260" y="310">public IPv6, no public IPv4</text>
+    <line x1="180" y1="327" x2="180" y2="397" stroke="#0052a3" stroke-width="2" marker-end="url(#ipv6-arrow)" />
+    <text x="190" y="374" text-anchor="start">IPv6</text>
+    <line x1="340" y1="327" x2="340" y2="397" stroke="#0052a3" stroke-width="2" marker-end="url(#ipv6-arrow)" />
+    <text x="350" y="374" text-anchor="start">IPv6</text>
+    <rect x="5" y="400" width="240" height="64" rx="8" fill="#eef5ff" stroke="#0052a3" stroke-width="2" />
+    <text x="125" y="427" font-size="17" font-weight="700">IPv6 services</text>
+    <text x="125" y="450">Debian, Docker Hub, npm...</text>
+    <rect x="275" y="400" width="240" height="64" rx="8" fill="#f6f7f9" stroke="#172033" stroke-width="2" />
+    <text x="395" y="427" font-size="17" font-weight="700">DNS64 + NAT64</text>
+    <text x="395" y="450">translates IPv6 to IPv4</text>
+    <line x1="395" y1="465" x2="395" y2="517" stroke="#c2410c" stroke-width="2" marker-end="url(#ipv4-arrow)" />
+    <text x="405" y="495" text-anchor="start">IPv4</text>
+    <rect x="275" y="520" width="240" height="64" rx="8" fill="#fff4ed" stroke="#c2410c" stroke-width="2" />
+    <text x="395" y="547" font-size="17" font-weight="700">IPv4-only services</text>
+    <text x="395" y="570">github.com...</text>
+  </g>
+</svg>
+
+<p>Since February 2024, AWS bills every public IPv4 address, whether it’s static (Elastic IP) or assigned automatically. IPv6 addresses are free. This tutorial runs a web application on an EC2 instance that has no public IPv4 address, and keeps it available to everyone:</p>
+
+<ul>
+  <li><strong>Visitors on IPv4 or IPv6</strong> connect to Cloudflare, which forwards their requests to the instance over IPv6.</li>
+  <li><strong>The instance</strong> connects directly to services that support IPv6.</li>
+  <li><strong>For IPv4-only services</strong>, the instance goes through DNS64 and NAT64, which translate IPv6 to IPv4. This part is optional.</li>
+</ul>
+
+<h2 id="how-much-it-saves">How much it saves</h2>
+
+<p>A public IPv4 address costs 0.005 USD per hour, or about 3.65 USD per month and 44 USD per year. That’s a lot next to a small instance: in the US East (N. Virginia) region, a <code class="language-plaintext highlighter-rouge">t3a.nano</code> costs 0.0047 USD per hour, less than its own IPv4 address. The saving repeats for each instance.</p>
+
+<h2 id="prerequisites">Prerequisites</h2>
+
+<ul>
+  <li>A domain on Cloudflare. The free plan is enough.</li>
+  <li>The AWS CLI, configured for your account, and an EC2 key pair.</li>
+  <li>IPv6 on your workstation, to connect with SSH. Check it with <code class="language-plaintext highlighter-rouge">curl -6 https://www.cloudflare.com/cdn-cgi/trace</code>.</li>
+</ul>
+
+<h2 id="step-1-create-the-instance-with-cloudformation">Step 1. Create the instance with CloudFormation</h2>
+
+<p>Save this complete template as <code class="language-plaintext highlighter-rouge">ec2-ipv6.yaml</code>:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">Parameters</span><span class="pi">:</span>
+  <span class="na">KeyName</span><span class="pi">:</span> <span class="pi">{</span> <span class="nv">Type</span><span class="pi">:</span> <span class="nv">AWS</span><span class="pi">::</span><span class="nv">EC2</span><span class="pi">::</span><span class="nv">KeyPair</span><span class="pi">::</span><span class="nv">KeyName</span> <span class="pi">}</span>
+  <span class="na">SshCidrIpv6</span><span class="pi">:</span> <span class="pi">{</span> <span class="nv">Type</span><span class="pi">:</span> <span class="nv">String</span> <span class="pi">}</span>
+  <span class="na">ImageId</span><span class="pi">:</span>
+    <span class="na">Type</span><span class="pi">:</span> <span class="s">AWS::SSM::Parameter::Value&lt;AWS::EC2::Image::Id&gt;</span>
+    <span class="na">Default</span><span class="pi">:</span> <span class="s">/aws/service/debian/release/13/latest/amd64</span>
+
+<span class="na">Resources</span><span class="pi">:</span>
+  <span class="na">VPC</span><span class="pi">:</span>
+    <span class="na">Type</span><span class="pi">:</span> <span class="s">AWS::EC2::VPC</span>
+    <span class="na">Properties</span><span class="pi">:</span> <span class="pi">{</span> <span class="nv">CidrBlock</span><span class="pi">:</span> <span class="nv">10.0.0.0/16</span> <span class="pi">}</span>
+
+  <span class="na">VPCCidrBlockIpv6</span><span class="pi">:</span>
+    <span class="na">Type</span><span class="pi">:</span> <span class="s">AWS::EC2::VPCCidrBlock</span>
+    <span class="na">Properties</span><span class="pi">:</span> <span class="pi">{</span> <span class="nv">VpcId</span><span class="pi">:</span> <span class="kt">!Ref</span> <span class="nv">VPC</span><span class="pi">,</span> <span class="nv">AmazonProvidedIpv6CidrBlock</span><span class="pi">:</span> <span class="nv">true</span> <span class="pi">}</span>
+
+  <span class="na">Subnet</span><span class="pi">:</span>
+    <span class="na">Type</span><span class="pi">:</span> <span class="s">AWS::EC2::Subnet</span>
+    <span class="na">DependsOn</span><span class="pi">:</span> <span class="s">VPCCidrBlockIpv6</span>
+    <span class="na">Properties</span><span class="pi">:</span>
+      <span class="na">VpcId</span><span class="pi">:</span> <span class="kt">!Ref</span> <span class="s">VPC</span>
+      <span class="na">AvailabilityZone</span><span class="pi">:</span> <span class="kt">!Select</span> <span class="pi">[</span><span class="nv">0</span><span class="pi">,</span> <span class="kt">!GetAZs</span> <span class="s2">"</span><span class="s">"</span><span class="pi">]</span>
+      <span class="na">CidrBlock</span><span class="pi">:</span> <span class="s">10.0.0.0/24</span>
+      <span class="na">Ipv6CidrBlock</span><span class="pi">:</span> <span class="kt">!Select</span> <span class="pi">[</span><span class="nv">0</span><span class="pi">,</span> <span class="kt">!Cidr</span> <span class="pi">[</span><span class="kt">!Select</span> <span class="pi">[</span><span class="nv">0</span><span class="pi">,</span> <span class="kt">!GetAtt</span> <span class="nv">VPC.Ipv6CidrBlocks</span><span class="pi">],</span> <span class="nv">1</span><span class="pi">,</span> <span class="nv">64</span><span class="pi">]]</span>
+      <span class="na">AssignIpv6AddressOnCreation</span><span class="pi">:</span> <span class="kc">true</span>
+
+  <span class="na">InternetGateway</span><span class="pi">:</span>
+    <span class="na">Type</span><span class="pi">:</span> <span class="s">AWS::EC2::InternetGateway</span>
+
+  <span class="na">VPCGatewayAttachment</span><span class="pi">:</span>
+    <span class="na">Type</span><span class="pi">:</span> <span class="s">AWS::EC2::VPCGatewayAttachment</span>
+    <span class="na">Properties</span><span class="pi">:</span> <span class="pi">{</span> <span class="nv">VpcId</span><span class="pi">:</span> <span class="kt">!Ref</span> <span class="nv">VPC</span><span class="pi">,</span> <span class="nv">InternetGatewayId</span><span class="pi">:</span> <span class="kt">!Ref</span> <span class="nv">InternetGateway</span> <span class="pi">}</span>
+
+  <span class="na">RouteTable</span><span class="pi">:</span>
+    <span class="na">Type</span><span class="pi">:</span> <span class="s">AWS::EC2::RouteTable</span>
+    <span class="na">Properties</span><span class="pi">:</span> <span class="pi">{</span> <span class="nv">VpcId</span><span class="pi">:</span> <span class="kt">!Ref</span> <span class="nv">VPC</span> <span class="pi">}</span>
+
+  <span class="na">Route</span><span class="pi">:</span>
+    <span class="na">Type</span><span class="pi">:</span> <span class="s">AWS::EC2::Route</span>
+    <span class="na">DependsOn</span><span class="pi">:</span> <span class="s">VPCGatewayAttachment</span>
+    <span class="na">Properties</span><span class="pi">:</span>
+      <span class="na">RouteTableId</span><span class="pi">:</span> <span class="kt">!Ref</span> <span class="s">RouteTable</span>
+      <span class="na">DestinationIpv6CidrBlock</span><span class="pi">:</span> <span class="s">::/0</span>
+      <span class="na">GatewayId</span><span class="pi">:</span> <span class="kt">!Ref</span> <span class="s">InternetGateway</span>
+
+  <span class="na">SubnetRouteTableAssociation</span><span class="pi">:</span>
+    <span class="na">Type</span><span class="pi">:</span> <span class="s">AWS::EC2::SubnetRouteTableAssociation</span>
+    <span class="na">Properties</span><span class="pi">:</span> <span class="pi">{</span> <span class="nv">RouteTableId</span><span class="pi">:</span> <span class="kt">!Ref</span> <span class="nv">RouteTable</span><span class="pi">,</span> <span class="nv">SubnetId</span><span class="pi">:</span> <span class="kt">!Ref</span> <span class="nv">Subnet</span> <span class="pi">}</span>
+
+  <span class="c1"># https://www.cloudflare.com/ips-v6</span>
+  <span class="na">CloudflarePrefixList</span><span class="pi">:</span>
+    <span class="na">Type</span><span class="pi">:</span> <span class="s">AWS::EC2::PrefixList</span>
+    <span class="na">Properties</span><span class="pi">:</span>
+      <span class="na">PrefixListName</span><span class="pi">:</span> <span class="s">cloudflare-ipv6</span>
+      <span class="na">AddressFamily</span><span class="pi">:</span> <span class="s">IPv6</span>
+      <span class="na">MaxEntries</span><span class="pi">:</span> <span class="m">7</span>
+      <span class="na">Entries</span><span class="pi">:</span>
+        <span class="pi">-</span> <span class="na">Cidr</span><span class="pi">:</span> <span class="s">2400:cb00::/32</span>
+        <span class="pi">-</span> <span class="na">Cidr</span><span class="pi">:</span> <span class="s">2606:4700::/32</span>
+        <span class="pi">-</span> <span class="na">Cidr</span><span class="pi">:</span> <span class="s">2803:f800::/32</span>
+        <span class="pi">-</span> <span class="na">Cidr</span><span class="pi">:</span> <span class="s">2405:b500::/32</span>
+        <span class="pi">-</span> <span class="na">Cidr</span><span class="pi">:</span> <span class="s">2405:8100::/32</span>
+        <span class="pi">-</span> <span class="na">Cidr</span><span class="pi">:</span> <span class="s">2a06:98c0::/29</span>
+        <span class="pi">-</span> <span class="na">Cidr</span><span class="pi">:</span> <span class="s">2c0f:f248::/32</span>
+
+  <span class="na">SecurityGroup</span><span class="pi">:</span>
+    <span class="na">Type</span><span class="pi">:</span> <span class="s">AWS::EC2::SecurityGroup</span>
+    <span class="na">Properties</span><span class="pi">:</span>
+      <span class="na">GroupDescription</span><span class="pi">:</span> <span class="s">HTTPS from Cloudflare, SSH from the workstation</span>
+      <span class="na">VpcId</span><span class="pi">:</span> <span class="kt">!Ref</span> <span class="s">VPC</span>
+      <span class="na">SecurityGroupIngress</span><span class="pi">:</span>
+        <span class="pi">-</span> <span class="na">IpProtocol</span><span class="pi">:</span> <span class="s">tcp</span>
+          <span class="na">FromPort</span><span class="pi">:</span> <span class="m">443</span>
+          <span class="na">ToPort</span><span class="pi">:</span> <span class="m">443</span>
+          <span class="na">SourcePrefixListId</span><span class="pi">:</span> <span class="kt">!Ref</span> <span class="s">CloudflarePrefixList</span>
+        <span class="pi">-</span> <span class="na">IpProtocol</span><span class="pi">:</span> <span class="s">tcp</span>
+          <span class="na">FromPort</span><span class="pi">:</span> <span class="m">22</span>
+          <span class="na">ToPort</span><span class="pi">:</span> <span class="m">22</span>
+          <span class="na">CidrIpv6</span><span class="pi">:</span> <span class="kt">!Ref</span> <span class="s">SshCidrIpv6</span>
+      <span class="na">SecurityGroupEgress</span><span class="pi">:</span>
+        <span class="pi">-</span> <span class="pi">{</span> <span class="nv">IpProtocol</span><span class="pi">:</span> <span class="s2">"</span><span class="s">-1"</span><span class="pi">,</span> <span class="nv">CidrIpv6</span><span class="pi">:</span> <span class="s2">"</span><span class="s">::/0"</span> <span class="pi">}</span>
+
+  <span class="na">Instance</span><span class="pi">:</span>
+    <span class="na">Type</span><span class="pi">:</span> <span class="s">AWS::EC2::Instance</span>
+    <span class="na">Properties</span><span class="pi">:</span>
+      <span class="na">ImageId</span><span class="pi">:</span> <span class="kt">!Ref</span> <span class="s">ImageId</span>
+      <span class="na">InstanceType</span><span class="pi">:</span> <span class="s">t3a.nano</span>
+      <span class="na">KeyName</span><span class="pi">:</span> <span class="kt">!Ref</span> <span class="s">KeyName</span>
+      <span class="na">SubnetId</span><span class="pi">:</span> <span class="kt">!Ref</span> <span class="s">Subnet</span>
+      <span class="na">SecurityGroupIds</span><span class="pi">:</span> <span class="pi">[</span><span class="kt">!Ref</span> <span class="nv">SecurityGroup</span><span class="pi">]</span>
+</code></pre></div></div>
+
+<p>The parts that matter:</p>
+
+<ul>
+  <li><strong><code class="language-plaintext highlighter-rouge">Subnet</code></strong> gives each instance a public IPv6 address (<code class="language-plaintext highlighter-rouge">AssignIpv6AddressOnCreation</code>). A new subnet doesn’t assign public IPv4 addresses by default, so there’s nothing to turn off. The instance still has a private IPv4 address, which is free. If the first availability zone doesn’t offer the instance type, change the <code class="language-plaintext highlighter-rouge">0</code> in <code class="language-plaintext highlighter-rouge">AvailabilityZone</code> to <code class="language-plaintext highlighter-rouge">1</code>.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">Route</code></strong> sends only IPv6 traffic (<code class="language-plaintext highlighter-rouge">::/0</code>) to the internet gateway. There’s no <code class="language-plaintext highlighter-rouge">0.0.0.0/0</code> route.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">CloudflarePrefixList</code></strong> holds Cloudflare’s IPv6 ranges. The security group accepts HTTPS only from them, so browsers and bots can’t connect to the instance directly.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">ImageId</code></strong> is the latest Debian 13 image. When Debian publishes a new one, a stack update replaces the instance, its disk and its IPv6 address. For a server you keep, set this parameter’s default to a fixed AMI ID, with the type <code class="language-plaintext highlighter-rouge">AWS::EC2::Image::Id</code>.</li>
+</ul>
+
+<p>Create the stack with the name of your key pair and your workstation’s IPv6 network:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>aws cloudformation create-stack <span class="se">\</span>
+  <span class="nt">--stack-name</span> ec2-ipv6 <span class="se">\</span>
+  <span class="nt">--template-body</span> file://ec2-ipv6.yaml <span class="se">\</span>
+  <span class="nt">--parameters</span> <span class="nv">ParameterKey</span><span class="o">=</span>KeyName,ParameterValue<span class="o">=</span>my-key <span class="se">\</span>
+               <span class="nv">ParameterKey</span><span class="o">=</span>SshCidrIpv6,ParameterValue<span class="o">=</span>2001:db8:1:2::/64
+
+aws cloudformation <span class="nb">wait </span>stack-create-complete <span class="nt">--stack-name</span> ec2-ipv6
+</code></pre></div></div>
+
+<p>Then get the instance’s IPv6 address, and connect to it:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>aws ec2 describe-instances <span class="se">\</span>
+  <span class="nt">--filters</span> <span class="nv">Name</span><span class="o">=</span>tag:aws:cloudformation:stack-name,Values<span class="o">=</span>ec2-ipv6 <span class="se">\</span>
+  <span class="nt">--query</span> <span class="s1">'Reservations[].Instances[].NetworkInterfaces[].Ipv6Addresses[].Ipv6Address'</span> <span class="se">\</span>
+  <span class="nt">--output</span> text
+
+ssh admin@2001:db8:a:b::1
+</code></pre></div></div>
+
+<p>Unlike an automatic public IPv4 address, this IPv6 address doesn’t change when the instance is stopped and started.</p>
+
+<h2 id="step-2-make-it-reachable-over-ipv4-with-cloudflare">Step 2. Make it reachable over IPv4 with Cloudflare</h2>
+
+<p>In the DNS settings of your domain on Cloudflare, add a single record:</p>
+
+<ul>
+  <li><strong>Type:</strong> AAAA</li>
+  <li><strong>Name:</strong> app</li>
+  <li><strong>IPv6 address:</strong> the address of the instance</li>
+  <li><strong>Proxy status:</strong> Proxied</li>
+</ul>
+
+<p>Don’t add an A record. Because the record is proxied, Cloudflare publishes its own IPv4 and IPv6 addresses for <code class="language-plaintext highlighter-rouge">app.example.com</code>, and connects to your instance over IPv6.</p>
+
+<p>The connection between Cloudflare and the instance needs HTTPS too. Install a certificate on your web server (Cloudflare issues free <em>origin certificates</em> for this), and set the SSL/TLS mode to <em>Full (strict)</em>.</p>
+
+<p>Once your application listens on port 443 over IPv6, test both paths:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-4</span> <span class="nt">-I</span> https://app.example.com/
+curl <span class="nt">-6</span> <span class="nt">-I</span> https://app.example.com/
+</code></pre></div></div>
+
+<p>Both should answer, even though the instance has no public IPv4 address.</p>
+
+<h2 id="step-3-reach-ipv4-only-services-with-dns64-and-nat64-optional">Step 3. Reach IPv4-only services with DNS64 and NAT64 (optional)</h2>
+
+<p>Many services already support IPv6: the Debian repositories, Docker Hub, npm, PyPI and Maven Central all do. AWS has dual-stack endpoints for many of its APIs, which the AWS CLI uses with <code class="language-plaintext highlighter-rouge">AWS_USE_DUALSTACK_ENDPOINT=true</code>. If that covers what your application needs, skip this step.</p>
+
+<p>Others don’t, and GitHub is the best-known example (as of December 2026). Reaching them takes 2 pieces that work together:</p>
+
+<ol>
+  <li><strong>DNS64</strong> is a DNS resolver. When a name has only an IPv4 address, it answers with an IPv6 address that contains the IPv4 one.</li>
+  <li><strong>NAT64</strong> is the gateway behind that IPv6 address. It receives the IPv6 traffic, and forwards it to the real server over IPv4.</li>
+</ol>
+
+<p>The names read in the direction of the connection: from IPv6 <em>to</em> IPv4, so “64” and not “46”.</p>
+
+<p><a href="https://nat64.net/">nat64.net</a> is a free public service that provides both. Debian’s cloud image uses <code class="language-plaintext highlighter-rouge">systemd-resolved</code>, so using it only takes a change of DNS resolvers on the instance:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">sudo mkdir</span> <span class="nt">-p</span> /etc/systemd/resolved.conf.d
+<span class="nb">sudo tee</span> /etc/systemd/resolved.conf.d/dns64.conf <span class="o">&lt;&lt;</span><span class="no">EOF</span><span class="sh">
+[Resolve]
+DNS=2a01:4ff:f0:9876::1 2a00:1098:2c::1 2a01:4f8:c2c:123f::1
+Domains=~.
+</span><span class="no">EOF
+</span><span class="nb">sudo </span>systemctl restart systemd-resolved
+</code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">Domains=~.</code> sends all DNS queries to these resolvers, instead of the one from the VPC. Names private to your VPC, like those of a Route 53 private hosted zone, no longer resolve.</p>
+
+<p>GitHub now has an IPv6 address, and answers:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>resolvectl query github.com
+curl <span class="nt">-I</span> https://github.com/
+</code></pre></div></div>
+
+<h3 id="the-risks-of-a-public-nat64">The risks of a public NAT64</h3>
+
+<p>A free public service becomes part of your infrastructure:</p>
+
+<ul>
+  <li><strong>One more dependency.</strong> nat64.net makes no promise of availability. When it’s down, so is your access to IPv4-only services. All your DNS queries go through it too, so IPv6 services are also affected.</li>
+  <li><strong>Limited bandwidth.</strong> The gateway is shared, may be far from your AWS region, and can limit your traffic.</li>
+  <li><strong>Trust.</strong> The operator sees all your DNS queries and which IPv4-only services you connect to, and can log them. HTTPS keeps the content encrypted, but anything sent unencrypted is readable.</li>
+  <li><strong>A shared IPv4 address.</strong> The other side sees the gateway’s address, not yours. You can’t be on an allowlist by IP address, and you may hit rate limits because of other users.</li>
+</ul>
+
+<p><strong>Don’t use it for sensitive data or critical operations. In that case, just pay for a static IPv4 address:</strong> for about 3.65 USD per month, you don’t need DNS64 or NAT64 at all. In the template, that’s an Elastic IP on the instance, a <code class="language-plaintext highlighter-rouge">0.0.0.0/0</code> route to the internet gateway, and an outbound rule for IPv4.</p>
+
+<p>AWS also has its own NAT64, in its NAT gateway. It avoids the third party, but costs 0.045 USD per hour in US East (about 33 USD per month) plus a fee per GB, and needs a public IPv4 address itself. It makes no sense if the goal is to save on one address.</p>
+
+<h2 id="advantages-and-drawbacks">Advantages and drawbacks</h2>
+
+<p>The main advantage is the cost: no IPv4 charge, on any instance. The security group also blocks direct connections to the application: HTTPS is open only to Cloudflare.</p>
+
+<p>The main drawback is that it works well for HTTP, but not for other protocols:</p>
+
+<ul>
+  <li><strong>Only HTTP and HTTPS</strong> go through Cloudflare’s standard proxy (WebSocket included), and only on <a href="https://developers.cloudflare.com/fundamentals/reference/network-ports/">certain ports</a>. For mail, a database, a game server or any other protocol, clients must connect directly to the instance, so they need IPv6. You also need a DNS record that isn’t proxied, and the port open in the security group. Cloudflare’s product for other protocols, Spectrum, requires a paid plan, and an Enterprise one for custom ports.</li>
+  <li><strong>SSH needs IPv6 on your side.</strong> From a network without IPv6, you can’t connect directly to the instance.</li>
+  <li><strong>Cloudflare is required.</strong> If it’s down, so is your application, and it decrypts the traffic between your visitors and your server.</li>
+  <li><strong>IPv4-only services</strong> need DNS64 and NAT64, with the risks above.</li>
+</ul>
+
+<h2 id="summary">Summary</h2>
+
+<ul>
+  <li><strong>A good fit:</strong> a website, a web application or an API behind Cloudflare, that calls services available over IPv6.</li>
+  <li><strong>Acceptable:</strong> occasional access to IPv4-only services through a public NAT64, like downloading a public release from GitHub.</li>
+  <li><strong>Pay for the IPv4 address:</strong> other protocols than HTTP for clients on IPv4, or sensitive data and critical operations that depend on IPv4-only services.</li>
+</ul>
+
+<p><em>Author: <a href="https://jonathandemers.ca/" title="Jonathan Demers">Jonathan Demers</a>. See on <a href="https://www.linkedin.com/in/jonathan-demers-tech/" title="Jonathan Demers on LinkedIn">LinkedIn</a>.</em></p>
+
+  </div><a class="u-url" href="/tech/aws-ec2-without-a-public-ipv4-address-still-reachable-over-ipv4-through-cloudflare/" hidden></a>
+</article>
+</div>
+
+<div class="container">
+  <hr>
+  <footer><p class="float-start"><a title="Privacy Policy" href="/en/privacy-policy/">Privacy Policy</a></p>
+    <p class="float-end">&copy; OpCode Solutions 2026</p>
+  </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+  integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+
+
+</body>
+</html>
